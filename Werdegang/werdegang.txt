@@ -38,7 +38,7 @@ Wo: Arbeitsgruppe Prof. Hommelhoff, LMU München · Arbeitsort Erlangen
 Aktuell: ja
 Forschung zur Elektronenführung auf dem Chip, direkt im Anschluss an die Masterarbeit.
 
-## 2023 – 2026 | Master Physik
+## 2024 – 2026 | Master Physik
 Wo: FAU Erlangen-Nürnberg · Abschluss im Oktober 2026
 Schwerpunkte in Attosekundenphysik, Advanced Theoretical und Advanced
 Experimental Physics, Complex Systems II und III, dazu ein Seminar zu
@@ -46,6 +46,7 @@ Quantenkommunikation und eine Vorlesung Neutrinophysik.
 
 ## 2025 – 2026 | Masterarbeit: Elektronenführung auf dem Chip
 Wo: Lehrstuhl für Laserphysik (Prof. Hommelhoff), FAU Erlangen-Nürnberg
+Titel: „Design and optimization of an auto-ponderomotive beam switch and racetrack resonator for electron-based multipass measurements“
 - Bausteine für ein Quanten-Elektronenmikroskop: eine Weiche und ein Ringresonator für Mehrfachdurchgangs-Messungen
 - FEM-Simulation planarer Elektrodengeometrien; eine neue elliptische Form verbessert das Führungspotential deutlich
 - Layout per Skript erzeugt, als Platine gefertigt, gebondet und gegen das Design abgeglichen
