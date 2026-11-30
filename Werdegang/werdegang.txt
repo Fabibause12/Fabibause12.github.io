@@ -60,7 +60,7 @@ Grundpraktikum für Medizinerinnen.
 
 ## 2023 – 2025 | Studentischer wissenschaftlicher Mitarbeiter
 Wo: Lehrstuhl für Laserphysik (Prof. Hommelhoff), FAU Erlangen-Nürnberg
-- Betrieb und Wartung eines Rasterelektronenmikroskops, Hoch- und Ultrahochvakuum
+- Betrieb und Wartung eines Rasterelektronenmikroskops, Hochvakuum
 - Ätzen von Feldemissionsspitzen, Aufbau einer Simulationspipeline
 
 ## 2023 | Bachelorarbeit: auto-ponderomotorische S-Kurve
@@ -110,10 +110,10 @@ Elektronenoptik, Elektronenführung auf Chips, Freie Elektronen, Elektronenmikro
 Python, MATLAB, Java, C, C#, LaTeX
 
 ## Simulation
-COMSOL Multiphysics, Elektrostatik, Teilchenbahnen
+COMSOL Multiphysics, General Particle Tracer (GPT), Elektrostatik, Teilchenbahnen
 
 ## Labor
-Rasterelektronenmikroskop, Ultrahochvakuum, Hochspannung, Spitzenätzen, Wire-Bonding
+Rasterelektronenmikroskop, Hochvakuum, Hochspannung, Spitzenätzen, Wire-Bonding
 
 ## Design und Fertigung
 Chip- und PCB-Design, KiCad, Gerber, Autodesk Inventor, MSLA-3D-Druck, Chemische Beschichtung

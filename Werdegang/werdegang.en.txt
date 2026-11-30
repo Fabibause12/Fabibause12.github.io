@@ -50,7 +50,7 @@ I and II, introductory lab course for medical students.
 
 ## 2023 – 2025 | Student research assistant
 Where: Chair of Laser Physics (Prof. Hommelhoff), FAU Erlangen-Nürnberg
-- Operation and maintenance of a scanning electron microscope, high and ultra-high vacuum
+- Operation and maintenance of a scanning electron microscope, high vacuum
 - Etching field emission tips, building a simulation pipeline
 
 ## 2023 | Bachelor's thesis: auto-ponderomotive S-curve
@@ -100,10 +100,10 @@ Electron optics, Electron guiding on chips, Free electrons, Electron microscopy,
 Python, MATLAB, Java, C, C#, LaTeX
 
 ## Simulation
-COMSOL Multiphysics, electrostatics, particle trajectories
+COMSOL Multiphysics, General Particle Tracer (GPT), electrostatics, particle trajectories
 
 ## Lab
-Scanning electron microscope, ultra-high vacuum, high voltage, tip etching, wire bonding
+Scanning electron microscope, high vacuum, high voltage, tip etching, wire bonding
 
 ## Design and fabrication
 Chip and PCB design, KiCad, Gerber, Autodesk Inventor, MSLA 3D printing, chemical coating

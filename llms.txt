@@ -16,9 +16,9 @@ This is Fabian Bammes' personal website. The CV page is the authoritative source
 
 - Research: guiding and manipulating free electron beams on chips with planar electrode structures (auto-ponderomotive potentials); building blocks for a quantum electron microscope
 - Master's thesis (2025–2026, Chair of Laser Physics, FAU): beam switch and ring resonator for multi-pass measurements, FEM simulation of electrode geometries, fabrication, measurement of a newly identified guiding regime
-- Student research assistant (2023–2025, Chair of Laser Physics, FAU): scanning electron microscope, ultra-high vacuum, field emission tips
+- Student research assistant (2023–2025, Chair of Laser Physics, FAU): scanning electron microscope, high vacuum, field emission tips
 - Bachelor's in Physics (2019–2024, FAU); bachelor's thesis on an auto-ponderomotive S-curve
-- Skills: COMSOL Multiphysics, Python, MATLAB, C, KiCad, chip and PCB design, wire bonding, MSLA 3D printing
+- Skills: COMSOL Multiphysics, General Particle Tracer (GPT), Python, MATLAB, C, KiCad, chip and PCB design, wire bonding, MSLA 3D printing
 - Languages: German (native), English (fluent)
 
 ## Publications
