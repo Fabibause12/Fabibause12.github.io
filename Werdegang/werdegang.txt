@@ -124,5 +124,5 @@ Deutsch (Muttersprache), Englisch (fließend)
 
 # Schluss
 
-Das ist die Kurzfassung. Vollständiger Lebenslauf, Noten und Zeugnisse auf
-Anfrage.
+Das ist die Kurzfassung. Den ausführlichen Lebenslauf gibt es [als PDF](https://fabian-bammes.de/assets/Lebenslauf_Fabian_Bammes.pdf),
+Noten und Zeugnisse auf Anfrage.
