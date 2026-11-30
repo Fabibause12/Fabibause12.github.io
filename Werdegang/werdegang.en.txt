@@ -94,7 +94,7 @@ have their own tab here.
 # Skills
 
 ## Fields
-Electron optics, Electron guiding on chips, Free electrons, Electron microscopy, Laser physics, Attosecond physics, Semiconductor and quantum devices
+Electron optics, Electron guiding on chips, Free electrons, Electron microscopy, Laser physics
 
 ## Programming
 Python, MATLAB, Java, C, C#, LaTeX
