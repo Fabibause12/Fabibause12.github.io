@@ -44,8 +44,6 @@ Schwerpunkte in Attosekundenphysik, Advanced Theoretical und Advanced
 Experimental Physics, Complex Systems II und III, dazu ein Seminar zu
 Quantenkommunikation und eine Vorlesung Neutrinophysik.
 
-Als fachfremdes Wahlfach: Anatomie und Physiologie für Nichtmediziner.
-
 ## 2025 – 2026 | Masterarbeit: Elektronenführung auf dem Chip
 Wo: Lehrstuhl für Laserphysik (Prof. Hommelhoff), FAU Erlangen-Nürnberg
 - Bausteine für ein Quanten-Elektronenmikroskop: eine Weiche und ein Ringresonator für Mehrfachdurchgangs-Messungen

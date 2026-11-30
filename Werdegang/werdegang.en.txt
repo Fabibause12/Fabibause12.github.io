@@ -34,8 +34,6 @@ Focus on attosecond physics, Advanced Theoretical and Advanced Experimental
 Physics, Complex Systems II and III, plus a seminar on quantum communication and
 a lecture on neutrino physics.
 
-As an elective outside the subject: anatomy and physiology for non-medics.
-
 ## 2025 – 2026 | Master's thesis: guiding electrons on a chip
 Where: Chair of Laser Physics (Prof. Hommelhoff), FAU Erlangen-Nürnberg
 - Building blocks for a quantum electron microscope: a beam switch and a ring resonator for multi-pass measurements

@@ -220,7 +220,7 @@ KOPF = '''<!DOCTYPE html>
 <link rel="stylesheet" href="./css/style.css">
 <link rel="icon" href="./favicon.ico?v=2" sizes="16x16 32x32">
 <link rel="apple-touch-icon" href="./assets/icon-180.png?v=2">
-<script>var d=document.documentElement,s=d.lang,l;try{var t=localStorage.getItem("theme");if(t)d.dataset.theme=t;l=localStorage.getItem("lang");}catch(e){}d.lang=l||(s==="en"||!/^de/i.test(navigator.language||"de")?"en":"de");</script>
+<script>var d=document.documentElement,s=d.lang,l;try{var t=localStorage.getItem("theme");if(t)d.dataset.theme=t;l=localStorage.getItem("lang");}catch(e){}d.lang=l||s;</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -231,9 +231,9 @@ KOPF = '''<!DOCTYPE html>
     "name": "Fabian Bammes",
     "url": "https://fabian-bammes.de/",
     "email": "mailto:kontakt@fabian-bammes.de",
-    "jobTitle": "Experimentalphysiker",
-    "affiliation": {"@type": "Organization", "name": "Lehrstuhl für Laserphysik, FAU Erlangen-Nürnberg",
-                    "url": "https://www.laserphysics.nat.fau.eu/"},
+    "jobTitle": "Wissenschaftlicher Mitarbeiter, Experimentalphysik",
+    "affiliation": {"@type": "Organization", "name": "Arbeitsgruppe Prof. Peter Hommelhoff, Ludwig-Maximilians-Universität München",
+                    "url": "https://www.lmu.de/"},
     "alumniOf": {"@type": "CollegeOrUniversity", "name": "Friedrich-Alexander-Universität Erlangen-Nürnberg"},
     "description": "Experimentalphysiker mit Schwerpunkt Elektronenoptik und Elektronenführung auf Chips",
     "knowsAbout": ["Elektronenoptik", "Electron optics", "Elektronenführung", "Electron guiding",
@@ -288,7 +288,7 @@ FUSS = '''</main>
 
 <footer class="site-foot">
   <div class="container">
-    <p>&copy; <span id="year">2026</span> Fabian Bammes &middot; <a href="./impressum.html" data-en="Legal notice">Impressum</a></p>
+    <p>&copy; <span id="year">2026</span> Fabian Bammes &middot; <a href="./impressum.html" data-en="Legal notice">Impressum</a> &middot; <a href="./impressum.html#datenschutz" data-en="Privacy">Datenschutz</a></p>
     <span class="stamps">
       <span class="stamp" data-en="Gustav Hammer certified">Gustav Hammer zertifiziert</span>
       <span class="stamp stamp-dunkel" data-zert="knipfer" data-en="Dr. Marco Knipfer certified">Dr. Marco Knipfer zertifiziert</span>

@@ -1,7 +1,7 @@
 # fabibause12.github.io
 
-Persönliche Webseite von **Fabian Bammes**, Experimentalphysiker (Elektronenoptik) am
-Lehrstuhl für Laserphysik der FAU Erlangen-Nürnberg.
+Persönliche Webseite von **Fabian Bammes**, Experimentalphysiker (Elektronenoptik) in der
+Arbeitsgruppe Prof. Hommelhoff (LMU München, Arbeitsort Erlangen).
 
 **Live:** <https://fabian-bammes.de> · English: <https://fabian-bammes.de/index-en.html>
 · Werdegang / CV: [Deutsch](https://fabian-bammes.de/werdegang.html) ·
