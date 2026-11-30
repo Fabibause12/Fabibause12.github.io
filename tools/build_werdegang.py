@@ -238,7 +238,7 @@ KOPF = '''<!DOCTYPE html>
     "description": "Experimentalphysiker mit Schwerpunkt Elektronenoptik und Elektronenführung auf Chips",
     "knowsAbout": ["Elektronenoptik", "Electron optics", "Elektronenführung", "Electron guiding",
                    "Elektronenmikroskopie", "Electron microscopy", "Laserphysik",
-                   "FEM-Simulation", "COMSOL Multiphysics", "Ultrahochvakuum",
+                   "FEM-Simulation", "COMSOL Multiphysics", "General Particle Tracer", "Hochvakuum",
                    "Python", "MATLAB"],
     "knowsLanguage": ["de", "en"],
     "sameAs": ["https://orcid.org/0009-0009-8834-6500",
