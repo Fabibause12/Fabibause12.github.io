@@ -104,7 +104,7 @@ eigenen Reiter haben.
 # Kenntnisse
 
 ## Fachgebiete
-Elektronenoptik, Elektronenführung auf Chips, Freie Elektronen, Elektronenmikroskopie, Laserphysik, Attosekundenphysik, Halbleiter- und Quantenbauelemente
+Elektronenoptik, Elektronenführung auf Chips, Freie Elektronen, Elektronenmikroskopie, Laserphysik
 
 ## Programmierung
 Python, MATLAB, Java, C, C#, LaTeX
