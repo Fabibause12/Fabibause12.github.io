@@ -2279,3 +2279,60 @@ body.mahjong {
 @media (max-width: 1000px) {
   .mj-hand { flex-wrap: wrap; overflow-x: visible; }
 }
+
+/* ---------- Mahjong: Tisch mit Mauer ---------- */
+
+.mj-brett { display: grid; gap: .6rem; grid-template-areas: "rechts" "oben" "links" "mitte"; }
+.mj-brett > .pos-rechts { grid-area: rechts; }
+.mj-brett > .pos-oben   { grid-area: oben; }
+.mj-brett > .pos-links  { grid-area: links; }
+.mj-brett > .pos-mitte  { grid-area: mitte; display: flex; justify-content: center; }
+.mj-brett > div > .mj-sitz { height: 100%; }
+@media (min-width: 1000px) {
+  .mj-brett {
+    grid-template-columns: 1fr minmax(300px, 360px) 1fr;
+    grid-template-areas: ". oben ." "links mitte rechts";
+    align-items: stretch;
+  }
+  .mj-brett > .pos-mitte { align-items: center; }
+}
+
+.mj-mauer {
+  --zelle: min(15px, calc((100vw - 5rem) / 21));
+  display: grid;
+  grid-template-columns: repeat(20, var(--zelle));
+  grid-template-rows: repeat(20, var(--zelle));
+  gap: 1px;
+  padding: 6px;
+  border-radius: var(--radius-sm);
+  background: rgba(0, 0, 0, .16);
+  position: relative;
+}
+.mj-mauer .st {
+  border-radius: 2px;
+  background: linear-gradient(135deg, #2d8a6a, #17604a);
+  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, .25);
+  margin: 2px 0;
+}
+.mj-mauer .st.quer { margin: 0 2px; }
+.mj-mauer .st2 { box-shadow: 0 2px 0 #0c3a2c, inset 0 -2px 0 rgba(0, 0, 0, .25); }
+.mj-mauer .st1 { opacity: .55; }
+.mj-mauer .st0 { visibility: hidden; }
+.mj-mauer .st.bruch { background: #f2b705; box-shadow: 0 0 0 2px #f2b705; }
+.mj-mitte {
+  grid-row: 3 / 19; grid-column: 3 / 19;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: .1rem; color: #e3f1ea; text-align: center; font-size: .85rem;
+}
+.mj-mitte strong { font-size: 1.6rem; line-height: 1.1; }
+.mj-rundenwind {
+  font-size: 2.4rem; line-height: 1;
+  width: 3.4rem; height: 3.4rem; display: grid; place-items: center;
+  border-radius: 50%; background: rgba(255, 255, 255, .12); margin-bottom: .3rem;
+}
+
+.mj-wurf .btn-row { justify-content: flex-start; }
+.mj-wurfzeile { display: flex; align-items: center; gap: .7rem; margin: .35rem 0; }
+.mj-wurfzeile .wer { min-width: 7.5rem; font-weight: 600; }
+.mj-wuerfel { display: inline-flex; gap: .35rem; }
+.mj-wuerfel .die { --seite: 34px; }
