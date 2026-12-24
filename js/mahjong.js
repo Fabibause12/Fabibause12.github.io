@@ -862,6 +862,9 @@
 
   function zerlegungHtml(w, sp) {
     if (w.waisen) return '<div class="mj-reihe">' + sp.hand.slice().sort(function (a, b) { return a - b; }).map(function (x) { return stein(x); }).join("") + "</div>";
+    if (w.siebenPaare) return '<div class="mj-saetze">' + w.siebenPaare.map(function (x) {
+      return '<figure class="mj-satz"><span class="meld">' + stein(x, "sm") + stein(x, "sm") + "</span><figcaption>" + t("Paar 对子", "Pair 对子") + "</figcaption></figure>";
+    }).join("") + "</div>";
     var teile = w.zerlegung.map(function (s) {
       var steine = s.k === "chow" ? [s.t, s.t + 1, s.t + 2] : s.k === "kong" ? [s.t, s.t, s.t, s.t] : [s.t, s.t, s.t];
       var name = s.k === "chow" ? t("Straße 顺子", "Chow 顺子") : s.k === "kong" ? t("Vierling 杠子", "Kong 杠子") : t("Drilling 刻子", "Pung 刻子");

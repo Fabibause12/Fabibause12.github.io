@@ -67,6 +67,7 @@
     duiduihu:   [3, "对对胡", "duì duì hú", "Nur Drillinge", "All pungs", "Alle vier Sätze sind Drillinge oder Vierlinge.", "All four sets are pungs or kongs."],
     hunyise:    [3, "混一色", "hùn yī sè", "Halbe Farbe", "Mixed one suit", "Nur eine Farbe, dazu Winde oder Drachen.", "One suit plus winds or dragons."],
     qingyise:   [7, "清一色", "qīng yī sè", "Reine Farbe", "Pure one suit", "Alle Steine aus einer einzigen Farbe, keine Winde oder Drachen.", "Every tile from a single suit, no honours."],
+    qidui:      [4, "七对", "qī duì", "Sieben Paare", "Seven pairs", "Sieben verschiedene Paare statt vier Sätzen und einem Paar. Nur verdeckt möglich.", "Seven different pairs instead of four sets and a pair. Concealed only."],
     hunyaojiu:  [1, "混幺九", "hùn yāo jiǔ", "Nur Einsen, Neunen und Ehren", "Mixed terminals", "Jeder Satz und das Paar besteht aus 1ern, 9ern, Winden oder Drachen.", "Every set and the pair is made of 1s, 9s, winds or dragons."],
     menqianqing:[1, "门前清", "mén qián qīng", "Verdeckte Hand", "Concealed hand", "Du hast keinen Stein von anderen genommen (verdeckte Kongs sind erlaubt).", "You claimed no tile from others (concealed kongs are fine)."],
     zimo:       [1, "自摸", "zì mō", "Selbst gezogen", "Self-drawn", "Der Gewinnstein kam aus der Mauer.", "The winning tile came from the wall."],
@@ -145,8 +146,17 @@
     return doppelt === 1;
   }
 
+  function istSiebenPaare(c) {
+    var paare = 0;
+    for (var i = 0; i < 34; i++) {
+      if (c[i] === 2) paare++;
+      else if (c[i] !== 0) return false;
+    }
+    return paare === 7;
+  }
+
   function istFertig(c, offeneSaetze) {
-    if (offeneSaetze === 0 && istWaisen(c)) return true;
+    if (offeneSaetze === 0 && (istWaisen(c) || istSiebenPaare(c))) return true;
     return zerlege(c).length > 0;
   }
 
@@ -197,6 +207,11 @@
       }
       var w = 13 - arten - paar;
       if (w < best) best = w;
+      // Sieben Paare
+      var paare = 0, sorten = 0;
+      for (var q = 0; q < 34; q++) { if (c[q]) sorten++; if (c[q] >= 2) paare++; }
+      var sp7 = 6 - paare + Math.max(0, 7 - sorten);
+      if (sp7 < best) best = sp7;
     }
     return best;
   }
@@ -303,6 +318,32 @@
     return { posten: liste, fan: Math.min(fan, MAX_FAN), limit: false, zerlegung: saetze, paar: z.paar };
   }
 
+  function siebenPaareWertung(sp, c, k) {
+    var alle = [];
+    for (var i = 0; i < 34; i++) if (c[i]) alle.push(i, i);
+    var paare = [];
+    for (var j = 0; j < 34; j++) if (c[j]) paare.push(j);
+    var liste = [];
+    if (alle.every(istEhre)) liste.push(posten("ziyise"));
+    if (k.himmel) liste.push(posten("tianhu"));
+    if (k.erde) liste.push(posten("dihu"));
+    if (liste.length) return { posten: liste, fan: MAX_FAN, limit: true, siebenPaare: paare, zerlegung: [], paar: null };
+    liste.push(posten("qidui"));
+    var farben = {};
+    alle.forEach(function (x) { if (x < 27) farben[farbe(x)] = 1; });
+    var anz = Object.keys(farben).length, ehren = alle.some(istEhre);
+    if (anz === 1 && !ehren) liste.push(posten("qingyise"));
+    else if (anz === 1 && ehren) liste.push(posten("hunyise"));
+    if (alle.every(function (x) { return istEhre(x) || istEndstein(x); }) && ehren) liste.push(posten("hunyaojiu"));
+    if (k.selbst) liste.push(posten("zimo"));
+    if (k.nachKong) liste.push(posten("gangkai"));
+    if (k.letzter) liste.push(posten("haidi"));
+    if (k.raubKong) liste.push(posten("qianggang"));
+    blumenPosten(sp, liste);
+    var fan = liste.reduce(function (a, p) { return a + p.fan; }, 0);
+    return { posten: liste, fan: Math.min(fan, MAX_FAN), limit: false, siebenPaare: paare, zerlegung: [], paar: null };
+  }
+
   function bewerte(sp, hand, gewinn, k) {
     k = k || {};
     var c = zaehle(hand);
@@ -312,6 +353,10 @@
       if (k.himmel) l.push(posten("tianhu"));
       if (k.erde) l.push(posten("dihu"));
       best = { posten: l, fan: MAX_FAN, limit: true, waisen: true, zerlegung: [], paar: null };
+    }
+    if (sp.offen.length === 0 && istSiebenPaare(c)) {
+      var r7 = siebenPaareWertung(sp, c, k);
+      if (!best || r7.fan > best.fan) best = r7;
     }
     zerlege(c).forEach(function (z) {
       var r = bewerteZerlegung(sp, z, gewinn, k);
