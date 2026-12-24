@@ -2251,3 +2251,23 @@ body.mahjong {
   .tile.sm { --tw: 19px; }
   .mj-gegner .mj-reihe .tile.sm { --tw: 15px; }
 }
+
+.mj-schalter {
+  font: inherit; font-size: .85rem; cursor: pointer;
+  display: inline-flex; align-items: center; gap: .45rem;
+  margin-left: auto; padding: .15rem .65rem .15rem .25rem;
+  border-radius: 99px; border: 1px solid rgba(255, 255, 255, .35);
+  background: rgba(0, 0, 0, .18); color: #e3f1ea;
+}
+.mj-schalter .knopf {
+  position: relative; width: 2rem; height: 1.1rem; border-radius: 99px;
+  background: rgba(255, 255, 255, .3); transition: background .15s;
+}
+.mj-schalter .knopf::after {
+  content: ""; position: absolute; top: .15rem; left: .15rem;
+  width: .8rem; height: .8rem; border-radius: 50%; background: #fff;
+  transition: transform .15s;
+}
+.mj-schalter[aria-checked="true"] .knopf { background: #f2b705; }
+.mj-schalter[aria-checked="true"] .knopf::after { transform: translateX(.9rem); }
+.mj-info { align-items: center; }

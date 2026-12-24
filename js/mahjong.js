@@ -19,7 +19,7 @@
 
   /* ---------- Einstellungen ---------- */
 
-  var opt = { minFan: 3, sprechen: true, offen: false, tempo: "normal" };
+  var opt = { minFan: 3, sprechen: true, offen: false, tempo: "normal", hilfe: "viel" };
   try {
     var gemerkt = JSON.parse(localStorage.getItem("mahjong") || "null");
     if (gemerkt) Object.keys(opt).forEach(function (k) { if (k in gemerkt) opt[k] = gemerkt[k]; });
@@ -752,9 +752,17 @@
 
   function analyseHtml(sp) {
     if (S.modus !== "zug") return "";
+    if (opt.hilfe !== "viel") {
+      return S.tippText ? '<p class="hint">' + S.tippText + "</p>" : "";
+    }
     var liste = abwurfListe(sp);
     var text = "";
     var o = S.optionen;
+    gefahr().filter(function (g) { return g.i !== 0; }).forEach(function (g) {
+      text += '<p class="mj-warn">' + t("Achtung: ", "Careful: ") + esc(namen(g.i)) +
+        t(" hat schon drei offene Sätze und ist vermutlich kurz vorm Gewinnen. Steine, die er selbst abgeworfen hat, sind sicher.",
+          " already has three open sets and is probably close to winning. Tiles it discarded itself are safe.") + "</p>";
+    });
     if (o.gewinn) {
       text += '<p class="mj-gut"><strong>' + t("Du kannst gewinnen!", "You can win!") + "</strong> " +
         o.gewinn.fan + " Fan. " + t("Tipp auf „Mahjong!“.", "Tap 'Mahjong!'.") + "</p>";
@@ -806,6 +814,7 @@
     });
     h += '<button class="btn btn-quiet" data-akt="passen">' + t("Passen", "Pass") + "</button></div>";
     // Erklaerung und Tipp
+    if (opt.hilfe !== "viel") return h + "</div>";
     var tipps = [];
     if (o.gewinn) tipps.push(t("Gewinnen geht immer vor – nimm ihn!", "Winning always comes first – take it!"));
     if (o.pung) {
@@ -918,7 +927,9 @@
     var info = '<span>' + t("Runde ", "Round ") + "<strong>" + esc(windLabel(S.runde)) + "</strong></span>" +
       "<span>" + t("Spiel ", "Hand ") + S.spielNr + "</span>" +
       "<span>" + t("Mauer: ", "Wall: ") + "<strong>" + S.mauer.length + "</strong>" + t(" Steine", " tiles") + "</span>" +
-      "<span>" + t("Mindestens ", "Minimum ") + opt.minFan + " Fan</span>";
+      "<span>" + t("Mindestens ", "Minimum ") + opt.minFan + " Fan</span>" +
+      '<button type="button" class="mj-schalter" data-akt="hilfe" role="switch" aria-checked="' + (opt.hilfe === "viel") + '">' +
+        '<span class="knopf"></span>' + (opt.hilfe === "viel" ? t("Viel Hilfe", "Lots of help") : t("Wenig Hilfe", "Little help")) + "</button>";
     el("mjInfo").innerHTML = info;
     el("mjGegner").innerHTML = [1, 2, 3].map(function (i) { return gegnerHtml(S.spieler[i]); }).join("");
     el("mjIch").innerHTML = S.modus === "ende" ? ergebnisHtml() + meinHtml() : meinHtml();
@@ -937,11 +948,21 @@
     if (akt) {
       var a = akt.getAttribute("data-akt");
       if (a === "weiter") { weiter(); return; }
+      if (a === "hilfe") {
+        opt.hilfe = opt.hilfe === "viel" ? "wenig" : "viel";
+        var hk = el("mjHilfe"); if (hk) hk.checked = opt.hilfe === "viel";
+        merken(); zeichne(); return;
+      }
       if (S.modus === "zug") {
         if (a === "abwerfen" && S.auswahl != null) antworte({ art: "abwurf", t: S.auswahl });
         else if (a === "selbst") antworte({ art: "gewinn" });
         else if (a === "kongselbst") antworte({ art: "kong", kong: S.optionen.kongs[+akt.getAttribute("data-n")] });
-        else if (a === "tipp") { S.tippZeigen = true; S.auswahl = abwurfListe(S.spieler[0])[0].t; zeichne(); S.tippZeigen = false; }
+        else if (a === "tipp") {
+          var bester = abwurfListe(S.spieler[0])[0];
+          S.tippZeigen = true; S.auswahl = bester.t;
+          S.tippText = t("Tipp: ", "Hint: ") + "<strong>" + esc(nameVon(bester.t)) + "</strong>" + t(" abwerfen.", ".");
+          zeichne(); S.tippZeigen = false; S.tippText = null;
+        }
         return;
       }
       if (S.modus === "ruf") {
@@ -967,7 +988,9 @@
   /* ---------- Einstellungen, Lernteil ---------- */
 
   function einstellungen() {
-    var mf = el("mjMinFan"), sp = el("mjSprechen"), of = el("mjOffen"), te = el("mjTempo");
+    var mf = el("mjMinFan"), sp = el("mjSprechen"), of = el("mjOffen"), te = el("mjTempo"), hi = el("mjHilfe");
+    hi.checked = opt.hilfe === "viel";
+    hi.addEventListener("change", function () { opt.hilfe = hi.checked ? "viel" : "wenig"; merken(); zeichne(); });
     mf.value = String(opt.minFan); sp.checked = opt.sprechen; of.checked = opt.offen; te.value = opt.tempo;
     if (!sprachOk) { sp.checked = false; sp.disabled = true; }
     mf.addEventListener("change", function () { opt.minFan = +mf.value; merken(); zeichne(); });
