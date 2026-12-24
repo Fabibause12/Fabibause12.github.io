@@ -36,11 +36,11 @@ function r(a,b){var o=[];for(var k=a;k<=b;k++)o.push(k);return o}
 var h='<h1>Alle Mahjong-Steine <small>Hongkong-Satz · 144 Steine · mit Mandarin</small></h1>';
 h+='<p class="info">Ein Satz hat 34 verschiedene Spielsteine, jeden davon <b>viermal</b> (136), dazu 8 Blumen und Jahreszeiten, die es nur einmal gibt. Die kleine Zahl oder der Buchstabe oben links ist nur eine Lesehilfe, auf echten Steinen fehlt sie oft. Ein Stein heißt auf Mandarin <b>牌 pái</b>.</p>';
 h+='<div class="box"><b>Die drei Farben</b> (je 1 bis 9, zusammen 108 Steine) – mit ihnen baust du Straßen (顺子 shùnzi) und Drillinge (刻子 kèzi):<ul>'+
- '<li><b>Zeichen 万 wàn</b> (auch „Charaktere“): oben die chinesische Zahl, unten rot 萬 = zehntausend.</li>'+
+ '<li><b>Zeichen 万 wàn</b> (auch „Charaktere“): oben die chinesische Zahl, unten rot 萬 = zehntausend. Die 5 steht auf vielen Sätzen in der alten Schreibweise <span class="zh">伍</span> statt <span class="zh">五</span>, gesprochen gleich: wǔ.</li>'+
  '<li><b>Kreise 筒 tǒng</b> (auch „Punkte“, „Münzen“, 饼 bǐng): die Anzahl der Kreise ist die Zahl.</li>'+
  '<li><b>Bambus 条 tiáo</b> (auch „Stäbe“, 索 suǒ): die Anzahl der Stäbe ist die Zahl. Die 1 Bambus zeigt oft einen Vogel, hier einen einzelnen Stab.</li></ul>'+
  '<b>Endsteine</b> (1 und 9) und <b>Ehrensteine</b> (Winde, Drachen) zählen für Hände wie „Nur Einsen, Neunen und Ehren“; die 2 bis 8 heißen <b>Mittelsteine</b>.</div>';
-h+='<h2>Zeichen 万 wàn</h2><div class="grid">'+r(0,8).map(function(x){return karte(x,art(x))}).join("")+'</div>';
+h+='<h2>Zeichen 万 wàn</h2><div class="grid">'+r(0,8).map(function(x){return karte(x,art(x)+(x===4?' · 伍 = alte Form von 五':''))}).join("")+'</div>';
 h+='<h2>Kreise 筒 tǒng</h2><div class="grid">'+r(9,17).map(function(x){return karte(x,art(x))}).join("")+'</div>';
 h+='<h2>Bambus 条 tiáo</h2><div class="grid">'+r(18,26).map(function(x){return karte(x,art(x))}).join("")+'</div>';
 h+='<div class="seite2"><h2>Winde 风 fēng</h2><p class="info">Ehrensteine, nur als Drilling oder Paar nutzbar (keine Straßen). Ein Drilling deines <b>Sitzwindes</b> oder des <b>Rundenwindes</b> bringt je 1 Fan. Der Geber sitzt immer im Osten; gespielt wird Ost → Süd → West → Nord.</p><div class="grid vier">'+
