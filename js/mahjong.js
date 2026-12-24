@@ -156,7 +156,7 @@
       var n = R.wert(x), f = R.farbe(x);
       ecke = String(n);
       if (f === 0) {
-        innen = '<text x="30" y="40" class="zh" font-size="30" fill="#1b1b1b">' + ["一", "二", "三", "四", "五", "六", "七", "八", "九"][n - 1] + "</text>" +
+        innen = '<text x="30" y="40" class="zh" font-size="30" fill="#1b1b1b">' + ["一", "二", "三", "四", "伍", "六", "七", "八", "九"][n - 1] + "</text>" +
                 '<text x="30" y="76" class="zh" font-size="30" fill="' + ROT + '">萬</text>';
       } else if (f === 1) {
         LAGE[n].forEach(function (p, i) {
