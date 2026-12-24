@@ -276,17 +276,91 @@
     S.auswahl = null;
     S.modus = "warten";
     S.log = [];
-    for (var r = 0; r < 13; r++) S.spieler.forEach(function (sp) { sp.hand.push(S.mauer.shift()); });
-    S.spieler[S.geber].hand.push(S.mauer.shift());
+    S.vorn = 0; S.hinten = 0; S.bruch = null; S.wurf = null;
+    zeichne();
+    ablauf().catch(function (e) {
+      if (e !== ABBRUCH && meiner === lauf) { console.error(e); }
+    });
+  }
+
+  function nimm(hinten) {
+    var x = hinten ? S.mauer.pop() : S.mauer.shift();
+    if (x != null) { if (hinten) S.hinten++; else S.vorn++; }
+    return x;
+  }
+
+  async function ablauf() {
+    await zeremonie();
+    // Austeilen wie am echten Tisch: dreimal vier Steine, dann einer, der Geber nimmt zwei
+    for (var runde = 0; runde < 3; runde++) {
+      for (var d = 0; d < 4; d++) {
+        var sp = S.spieler[(S.geber + d) % 4];
+        for (var q = 0; q < 4; q++) sp.hand.push(nimm(false));
+      }
+    }
+    for (var e = 0; e < 4; e++) S.spieler[(S.geber + e) % 4].hand.push(nimm(false));
+    S.spieler[S.geber].hand.push(nimm(false));
     for (var k = 0; k < 4; k++) blumenTauschen(S.spieler[(S.geber + k) % 4], true);
     S.spieler.forEach(sortiere);
     S.gezogen = S.spieler[S.geber].hand[S.spieler[S.geber].hand.length - 1];
     notiz(t("Spiel ", "Hand ") + S.spielNr + " · " + t("Runde ", "Round ") + windLabel(S.runde) +
           " · " + t("Geber: ", "Dealer: ") + namen(S.geber), "庄家", "zhuāng jiā");
+    S.modus = "warten";
     zeichne();
-    spielSchleife().catch(function (e) {
-      if (e !== ABBRUCH && meiner === lauf) { console.error(e); }
-    });
+    await spielSchleife();
+  }
+
+  /* ---------- Wuerfeln vor dem Spiel ---------- */
+
+  function dreiWuerfel() { return [1, 2, 3].map(function () { return 1 + Math.floor(Math.random() * 6); }); }
+  function summe(w) { return w[0] + w[1] + w[2]; }
+
+  async function zeremonie() {
+    S.modus = "wuerfeln";
+    if (S.spielNr === 1) {
+      // Sitzplaetze: alle wuerfeln, die hoechste Summe wird Ost und damit Geber
+      for (;;) {
+        S.wurf = { art: "sitz", zeilen: [], knopf: "wuerfeln" };
+        zeichne();
+        await eingabe();
+        S.wurf.knopf = null;
+        S.wurf.zeilen.push({ i: 0, w: dreiWuerfel() });
+        zeichne();
+        for (var b = 1; b < 4; b++) {
+          await schlaf(Math.min(TEMPO[opt.tempo] || 850, 700));
+          S.wurf.zeilen.push({ i: b, w: dreiWuerfel() });
+          zeichne();
+        }
+        var max = Math.max.apply(null, S.wurf.zeilen.map(function (z) { return summe(z.w); }));
+        var beste = S.wurf.zeilen.filter(function (z) { return summe(z.w) === max; });
+        if (beste.length === 1) { S.geber = beste[0].i; break; }
+        S.wurf.gleich = true;
+        S.wurf.knopf = "wuerfeln";
+        zeichne();
+        await eingabe();
+      }
+      S.wurf.fertig = true;
+      S.wurf.knopf = "weiter";
+      zeichne();
+      await eingabe();
+    }
+    // Mauer aufbrechen: der Geber wuerfelt mit drei Wuerfeln
+    S.wurf = { art: "mauer", zeilen: [], knopf: S.geber === 0 ? "wuerfeln" : null };
+    zeichne();
+    if (S.geber === 0) await eingabe();
+    else await schlaf(Math.min(TEMPO[opt.tempo] || 850, 900));
+    var w = dreiWuerfel(), n = summe(w);
+    S.wurf.zeilen.push({ i: S.geber, w: w });
+    var besitzer = (S.geber + n - 1) % 4;
+    S.wurf.besitzer = besitzer;
+    S.wurf.n = n;
+    // Ring im Uhrzeigersinn: meine Mauer, dann links, gegenueber, rechts; je 18 Stapel
+    var start = [0, 3, 2, 1].indexOf(besitzer) * 18;
+    S.bruch = (start + Math.min(n, 17)) % 72;
+    S.wurf.knopf = "verteilen";
+    zeichne();
+    await eingabe();
+    S.wurf = null;
   }
 
   function sortiere(sp) { sp.hand.sort(function (a, b) { return a - b; }); }
@@ -300,7 +374,7 @@
       var b = sp.hand.splice(idx, 1)[0];
       sp.blumen.push(b);
       getauscht = true;
-      var neu = S.mauer.pop();
+      var neu = nimm(true);
       if (neu == null) break;
       sp.hand.push(neu);
       if (!still) S.gezogen = neu;
@@ -314,7 +388,7 @@
 
   /* Zieht einen Stein (hinten = Ersatzstein nach Kong/Blume). null, wenn die Mauer leer ist. */
   function ziehe(sp, hinten) {
-    var x = hinten ? S.mauer.pop() : S.mauer.shift();
+    var x = nimm(hinten);
     if (x == null) return null;
     sp.hand.push(x);
     S.gezogen = x;
@@ -933,7 +1007,9 @@
            '<div class="mj-analyse">' + analyseHtml(sp) + "</div>";
     } else if (S.modus === "ruf") {
       h += rufPanelHtml();
-    } else if (S.modus !== "ende") {
+    } else if (S.modus === "wuerfeln" && S.wurf) {
+      h += wurfHtml();
+    } else if (S.modus !== "ende" && S.modus !== "wuerfeln") {
       h += '<p class="hint mj-warten">' + esc(namen(S.dran)) + t(" ist dran …", " is playing …") + "</p>";
     }
     return h + "</div>";
@@ -992,6 +1068,66 @@
     return h + "</div>";
   }
 
+  var AUGEN = "<i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>";
+  function wuerfelHtml(w) {
+    return '<span class="mj-wuerfel">' + w.map(function (z) { return '<span class="die" data-face="' + z + '">' + AUGEN + "</span>"; }).join("") + "</span>";
+  }
+
+  /* Die Mauer: 72 Stapel zu je zwei Steinen, rundherum vor jedem Spieler 18.
+     Gezogen wird ab dem Bruch im Uhrzeigersinn, Ersatzsteine kommen vom anderen Ende. */
+  function mauerHtml() {
+    var stapel = new Array(72).fill(2);
+    if (S.bruch != null) {
+      var v = S.vorn, h = S.hinten, k;
+      for (k = 0; k < Math.floor(v / 2); k++) stapel[(S.bruch + k) % 72] = 0;
+      if (v % 2) stapel[(S.bruch + Math.floor(v / 2)) % 72] = 1;
+      for (k = 0; k < Math.floor(h / 2); k++) stapel[(S.bruch - 1 - k + 720) % 72] = 0;
+      if (h % 2) stapel[(S.bruch - 1 - Math.floor(h / 2) + 720) % 72] = 1;
+    }
+    var zellen = stapel.map(function (n, r) {
+      var seite = Math.floor(r / 18), i = r % 18, zeile, spalte;
+      if (seite === 0) { zeile = 19; spalte = 18 - i; }        // unten, rechts nach links
+      else if (seite === 1) { spalte = 0; zeile = 18 - i; }    // links, unten nach oben
+      else if (seite === 2) { zeile = 0; spalte = 1 + i; }     // oben, links nach rechts
+      else { spalte = 19; zeile = 1 + i; }                     // rechts, oben nach unten
+      var kl = "st st" + n + (S.bruch != null && (r === S.bruch) && S.vorn === 0 ? " bruch" : "") + (seite % 2 ? " quer" : "");
+      return '<span class="' + kl + '" style="grid-row:' + (zeile + 1) + ";grid-column:" + (spalte + 1) + '"></span>';
+    }).join("");
+    var mitte = '<div class="mj-mitte"><span class="zh mj-rundenwind">' + R.info(27 + S.runde).face + "</span>" +
+      "<span>" + t("Runde ", "Round ") + esc(windLabel(S.runde).slice(2)) + "</span>" +
+      "<strong>" + S.mauer.length + "</strong><span>" + t("Steine in der Mauer", "tiles in the wall") + "</span></div>";
+    return '<div class="mj-mauer" aria-label="' + esc(t("Mauer", "Wall")) + '">' + zellen + mitte + "</div>";
+  }
+
+  function wurfHtml() {
+    var w = S.wurf, h = '<div class="mj-frage mj-wurf">';
+    if (w.art === "sitz") {
+      h += "<p><strong>" + t("Sitzplätze auslosen", "Choosing seats") + "</strong> · <span class=\"zh\">掷骰子</span> <span class=\"py\">zhì tóuzi</span></p>" +
+        (opt.hilfe === "viel" ? '<p class="hint">' + t("Jeder würfelt mit drei Würfeln. Wer die höchste Summe hat, sitzt im Osten (东 dōng) und ist der erste Geber (庄家 zhuāngjiā). Die anderen folgen gegen den Uhrzeigersinn: Süd, West, Nord.",
+          "Everyone rolls three dice. The highest total sits East (东 dōng) and is the first dealer (庄家 zhuāngjiā). The others follow counter-clockwise: South, West, North.") + "</p>" : "");
+      w.zeilen.forEach(function (z) {
+        h += '<div class="mj-wurfzeile"><span class="wer">' + esc(namen(z.i)) + "</span>" + wuerfelHtml(z.w) + "<strong>= " + summe(z.w) + "</strong></div>";
+      });
+      if (w.gleich) h += '<p class="mj-warn">' + t("Gleichstand ganz oben – alle würfeln noch einmal.", "A tie for the top – everyone rolls again.") + "</p>";
+      if (w.fertig) h += '<p class="mj-gut"><strong>' + esc(namen(S.geber)) + "</strong>" + t(" hat die höchste Summe und wird Ost und Geber.", " has the highest total and becomes East and dealer.") + "</p>";
+    } else {
+      h += "<p><strong>" + t("Die Mauer aufbrechen", "Breaking the wall") + "</strong> · " + esc(namen(S.geber)) + t(" (Geber) würfelt", " (dealer) rolls") + "</p>";
+      if (opt.hilfe === "viel") h += '<p class="hint">' + t("Die Summe von drei Würfeln bestimmt, wo die Mauer geöffnet wird: Man zählt vom Geber aus gegen den Uhrzeigersinn die Spieler ab (1 = Geber, 2 = rechts, 3 = gegenüber, 4 = links, 5 = wieder Geber …). Vor diesem Spieler zählt man von rechts so viele Stapel ab, wie die Summe zeigt, und bricht dort auf. Ab da wird im Uhrzeigersinn gezogen, Ersatzsteine für Kong und Blumen kommen vom anderen Ende.",
+        "The total of three dice decides where the wall is opened: count the players counter-clockwise from the dealer (1 = dealer, 2 = right, 3 = across, 4 = left, 5 = dealer again …). In front of that player, count that many stacks from the right and break there. Tiles are drawn clockwise from that point; replacements for kongs and flowers come from the other end.") + "</p>";
+      w.zeilen.forEach(function (z) {
+        h += '<div class="mj-wurfzeile"><span class="wer">' + esc(namen(z.i)) + "</span>" + wuerfelHtml(z.w) + "<strong>= " + summe(z.w) + "</strong></div>";
+      });
+      if (w.n) h += '<p class="mj-gut">' + w.n + t(" → die Mauer vor ", " → the wall in front of ") + "<strong>" + (w.besitzer === 0 ? t("dir", "you") : esc(namen(w.besitzer))) + "</strong>" +
+        t(" wird nach " + Math.min(w.n, 17) + " Stapeln geöffnet (gelb markiert). Dann bekommt jeder dreimal vier Steine und noch einen, der Geber zwei.",
+          " is opened after " + Math.min(w.n, 17) + " stacks (marked yellow). Then everyone gets four tiles three times and one more, the dealer two.") + "</p>";
+    }
+    if (w.knopf === "wuerfeln") h += '<div class="btn-row"><button class="btn btn-primary" data-akt="wuerfeln">' + t("Würfeln", "Roll") + " 🎲</button></div>";
+    if (w.knopf === "weiter") h += '<div class="btn-row"><button class="btn btn-primary" data-akt="wuerfeln">' + t("Weiter", "Continue") + "</button></div>";
+    if (w.knopf === "verteilen") h += '<div class="btn-row"><button class="btn btn-primary" data-akt="wuerfeln">' + t("Steine verteilen", "Deal the tiles") + "</button></div>";
+    if (!w.knopf) h += '<p class="hint">' + t("Es wird gewürfelt …", "Rolling …") + "</p>";
+    return h + "</div>";
+  }
+
   function zeichne() {
     if (!S || !S.spieler) return;
     var info = '<span>' + t("Runde ", "Round ") + "<strong>" + esc(windLabel(S.runde)) + "</strong></span>" +
@@ -1001,7 +1137,11 @@
       '<button type="button" class="mj-schalter" data-akt="hilfe" role="switch" aria-checked="' + (opt.hilfe === "viel") + '">' +
         '<span class="knopf"></span>' + (opt.hilfe === "viel" ? t("Viel Hilfe", "Lots of help") : t("Wenig Hilfe", "Little help")) + "</button>";
     el("mjInfo").innerHTML = info;
-    el("mjGegner").innerHTML = [1, 2, 3].map(function (i) { return gegnerHtml(S.spieler[i]); }).join("");
+    el("mjGegner").innerHTML =
+      '<div class="pos-rechts">' + gegnerHtml(S.spieler[1]) + "</div>" +
+      '<div class="pos-oben">' + gegnerHtml(S.spieler[2]) + "</div>" +
+      '<div class="pos-links">' + gegnerHtml(S.spieler[3]) + "</div>" +
+      '<div class="pos-mitte">' + mauerHtml() + "</div>";
     el("mjIch").innerHTML = S.modus === "ende" ? ergebnisHtml() + meinHtml() : meinHtml();
     el("mjLog").innerHTML = S.log.slice(0, 14).map(function (l) {
       return "<li>" + esc(l.text) + (l.zh ? ' <button type="button" class="mj-chip" data-sprich="' + esc(l.zh) + '"><span class="zh">' + esc(l.zh) + "</span> <span class=\"py\">" + esc(l.py) + "</span></button>" : "") + "</li>";
@@ -1035,6 +1175,7 @@
         }
         return;
       }
+      if (S.modus === "wuerfeln") { if (a === "wuerfeln") antworte({ art: a }); return; }
       if (S.modus === "ruf") {
         if (a === "chow") antworte({ art: "chow", chow: S.rufInfo.o.chows[+akt.getAttribute("data-chow")] });
         else antworte({ art: a });
