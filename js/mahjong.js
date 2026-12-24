@@ -166,9 +166,19 @@
         });
       } else {
         if (n === 1) {
-          innen = '<rect x="24" y="14" width="12" height="62" rx="6" fill="' + GRUEN + '"/>' +
-                  '<path d="M24 34h12M24 56h12" stroke="#fff" stroke-width="2"/>' +
-                  '<circle cx="30" cy="24" r="4" fill="' + ROT + '"/>';
+          // 1 Bambus: der Vogel (幺鸡 yāo jī) wie auf den meisten echten Saetzen
+          innen = '<path d="M24 52 C14 58 9 68 8 78 C14 72 18 68 22 66 C18 72 17 78 18 82 C22 74 26 69 30 64 Z" fill="' + BLAU + '"/>' +
+                  '<path d="M22 54 C15 62 13 70 13 76 C18 68 22 64 27 60 Z" fill="' + GRUEN + '"/>' +
+                  '<ellipse cx="33" cy="48" rx="11" ry="15" transform="rotate(25 33 48)" fill="' + GRUEN + '"/>' +
+                  '<path d="M27 42 C33 40 40 46 39 56 C34 56 28 52 27 42 Z" fill="' + ROT + '"/>' +
+                  '<path d="M29 46 C33 46 36 49 36 53" fill="none" stroke="#fff" stroke-width="1.2"/>' +
+                  '<circle cx="40" cy="28" r="7.5" fill="' + GRUEN + '"/>' +
+                  '<path d="M37 21 C37 16 40 14 43 15 C41 17 41 19 42 21 Z" fill="' + ROT + '"/>' +
+                  '<path d="M47 27 L54 29.5 L47 31.5 Z" fill="#e39a1a"/>' +
+                  '<circle cx="42.5" cy="26.5" r="2.3" fill="#fff"/><circle cx="43" cy="26.6" r="1.2" fill="#1b1b1b"/>' +
+                  '<path d="M33 62 L31 73 M38 61 L38 73" stroke="' + ROT + '" stroke-width="1.8" stroke-linecap="round"/>' +
+                  '<rect x="18" y="73" width="32" height="5" rx="2.5" fill="' + GRUEN + '"/>' +
+                  '<path d="M34 73v5" stroke="#fff" stroke-width="1"/>';
         } else {
           var h = n <= 4 ? 26 : n <= 6 ? 20 : n === 9 ? 18 : 15;
           LAGE[n].forEach(function (p, i) {
