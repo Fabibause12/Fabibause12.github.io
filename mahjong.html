@@ -87,10 +87,14 @@
               <option value="schnell" data-en="fast">schnell</option>
             </select>
           </label>
+          <label hidden><span data-en="Voice">Stimme</span>
+            <select id="mjStimmeWahl"></select>
+          </label>
           <label class="mj-haken"><input type="checkbox" id="mjSprechen"> <span data-en="Read out in Mandarin">Auf Mandarin vorlesen</span></label>
           <label class="mj-haken"><input type="checkbox" id="mjHilfe"> <span data-en="Lots of help while playing">Viel Hilfe beim Spielen</span></label>
           <label class="mj-haken"><input type="checkbox" id="mjOffen"> <span data-en="Show the bots&rsquo; hands (learning mode)">Hände der Bots zeigen (Lernmodus)</span></label>
         </div>
+        <p class="hint" data-en="Sounds robotic? On iPhone go to Settings &rarr; Accessibility &rarr; Spoken Content &rarr; Voices &rarr; Chinese (China mainland) and download a voice marked &lsquo;Premium&rsquo; or &lsquo;Enhanced&rsquo; (e.g. Lilian or Tingting). This page picks it automatically. On Windows the Edge browser has natural voices (Xiaoxiao), Chrome has &lsquo;Google 普通话&rsquo;.">Klingt es roboterhaft? Auf dem iPhone unter Einstellungen &rarr; Bedienungshilfen &rarr; Gesprochene Inhalte &rarr; Stimmen &rarr; Chinesisch (Festland China) eine Stimme mit „Premium“ oder „Erweitert“ laden (z.&nbsp;B. Lilian oder Tingting). Die Seite nimmt sie dann automatisch. Unter Windows hat der Edge-Browser natürliche Stimmen (Xiaoxiao), Chrome hat „Google 普通话“.</p>
         <p class="hint" id="mjStimme" hidden data-en="Your device has no Chinese voice installed. On Android and iPhone you can add one in the system&rsquo;s text-to-speech settings.">Dein Gerät hat keine chinesische Stimme. Unter Android und iOS lässt sie sich in den Einstellungen für Sprachausgabe nachinstallieren.</p>
         <div class="btn-row" style="justify-content:flex-start">
           <button class="btn btn-primary" type="button" id="mjStart" data-en="Start playing">Losspielen</button>

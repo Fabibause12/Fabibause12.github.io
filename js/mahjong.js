@@ -19,7 +19,7 @@
 
   /* ---------- Einstellungen ---------- */
 
-  var opt = { minFan: 3, sprechen: true, offen: false, tempo: "normal", hilfe: "viel" };
+  var opt = { minFan: 3, sprechen: true, offen: false, tempo: "normal", hilfe: "viel", stimme: "" };
   try {
     var gemerkt = JSON.parse(localStorage.getItem("mahjong") || "null");
     if (gemerkt) Object.keys(opt).forEach(function (k) { if (k in gemerkt) opt[k] = gemerkt[k]; });
@@ -36,16 +36,41 @@
   /* ---------- Aussprache ---------- */
 
   var sprachOk = "speechSynthesis" in window;
-  var stimme = null;
+  var stimme = null, stimmen = [];
+
+  /* Natuerlich klingende Stimmen nach oben: Premium/Erweitert (iPhone, Mac),
+     Natural/Online (Edge), Google (Chrome). Kantonesisch (zh-HK) nicht. */
+  function stimmWert(v) {
+    var n = v.name + " " + (v.voiceURI || ""), w = 0;
+    if (/^zh[-_]CN|^cmn/i.test(v.lang)) w += 20;
+    else if (/^zh[-_](TW|Hans|SG)/i.test(v.lang)) w += 10;
+    if (/premium/i.test(n)) w += 40;
+    if (/natural|neural/i.test(n)) w += 38;
+    if (/enhanced|erweitert|verbessert/i.test(n)) w += 30;
+    if (/google/i.test(n)) w += 25;
+    if (/online/i.test(n)) w += 10;
+    if (/compact|kompakt|eloquence/i.test(n)) w -= 15;
+    if (v.localService === false) w += 2;
+    return w;
+  }
+
   function stimmeSuchen() {
     if (!sprachOk) return;
     var vs = speechSynthesis.getVoices();
-    // Mandarin bevorzugen, Kantonesisch (zh-HK) nur notfalls
-    stimme = vs.filter(function (v) { return /^zh[-_]CN|^cmn/i.test(v.lang); })[0] ||
-             vs.filter(function (v) { return /^zh[-_](TW|Hans|SG)/i.test(v.lang); })[0] ||
-             vs.filter(function (v) { return /^zh/i.test(v.lang) && !/HK|yue/i.test(v.lang); })[0] || null;
+    stimmen = vs.filter(function (v) { return /^(zh|cmn)/i.test(v.lang) && !/HK|yue/i.test(v.lang); })
+      .sort(function (a, b) { return stimmWert(b) - stimmWert(a); });
+    var gewaehlt = stimmen.filter(function (v) { return v.voiceURI === opt.stimme; })[0];
+    stimme = gewaehlt || stimmen[0] || null;
     var hinweis = el("mjStimme");
     if (hinweis) hinweis.hidden = !!stimme || !vs.length;
+    var wahl = el("mjStimmeWahl");
+    if (wahl) {
+      wahl.innerHTML = stimmen.map(function (v) {
+        return '<option value="' + esc(v.voiceURI) + '"' + (v === stimme ? " selected" : "") + ">" +
+          esc(v.name.replace(/\s*\(.*?(Chinese|Chinesisch|China|中文).*?\)/i, "")) + " (" + esc(v.lang) + ")</option>";
+      }).join("");
+      wahl.closest("label").hidden = stimmen.length < 2;
+    }
   }
   if (sprachOk) {
     stimmeSuchen();
@@ -990,6 +1015,10 @@
   function einstellungen() {
     var mf = el("mjMinFan"), sp = el("mjSprechen"), of = el("mjOffen"), te = el("mjTempo"), hi = el("mjHilfe");
     hi.checked = opt.hilfe === "viel";
+    var sw = el("mjStimmeWahl");
+    sw.addEventListener("change", function () {
+      opt.stimme = sw.value; merken(); stimmeSuchen(); sprich("三万，碰", true);
+    });
     hi.addEventListener("change", function () { opt.hilfe = hi.checked ? "viel" : "wenig"; merken(); zeichne(); });
     mf.value = String(opt.minFan); sp.checked = opt.sprechen; of.checked = opt.offen; te.value = opt.tempo;
     if (!sprachOk) { sp.checked = false; sp.disabled = true; }
