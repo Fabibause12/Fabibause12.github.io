@@ -1,0 +1,88 @@
+<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><title>Mahjong-Spickzettel</title>
+<style>
+@page { size: A4; margin: 11mm 12mm; }
+* { box-sizing: border-box; }
+body { font: 9.3pt/1.35 "Inter","Helvetica Neue",Arial,sans-serif; color:#1c2420; margin:0; }
+.zh { font-family:"Noto Sans CJK SC","Noto Sans SC","PingFang SC",sans-serif; }
+.py { color:#5a6a63; font-style:italic; }
+h1 { font-size:18pt; margin:0 0 1mm; color:#0f6b5c; }
+h1 small { font-size:10pt; color:#5a6a63; font-weight:500; }
+h2 { font-size:11pt; color:#0f6b5c; margin:3.2mm 0 1.4mm; border-bottom:1.5px solid #cfe3dc; padding-bottom:.6mm; }
+p { margin:.8mm 0; }
+.seite { page-break-after: always; }
+.zwei { display:grid; grid-template-columns:1fr 1fr; gap:0 7mm; }
+.tile { --tw: 17px; display:inline-block; width:var(--tw); aspect-ratio:60/88; border-radius:3px; background:linear-gradient(#fffef8,#f1ecd9); border:1px solid #c9c1a6; box-shadow:0 1.5px 0 #b8ae8d; vertical-align:middle; margin-right:1px; }
+.tile svg { display:block; width:100%; height:100%; }
+.tile svg text { text-anchor:middle; font-weight:700; }
+.tile svg text.zh { font-family:"Noto Sans CJK SC","Noto Serif CJK SC",serif; }
+.tile svg text.ecke { text-anchor:start; font:700 11px Arial; fill:#6b6657; }
+.tile.big { --tw: 22px; }
+.reihe { display:flex; align-items:center; gap:2mm; margin:1mm 0; }
+.reihe .lab { width:31mm; font-weight:600; }
+.box { background:#eef5f2; border-radius:2.5mm; padding:2mm 3mm; margin:1.5mm 0; }
+table { border-collapse:collapse; width:100%; }
+td:first-child { white-space:nowrap; }
+td, th { padding:.75mm 1mm; border-bottom:1px solid #e1e8e4; vertical-align:top; text-align:left; }
+td.z { text-align:right; font-weight:700; white-space:nowrap; }
+th { font-size:8.5pt; color:#5a6a63; }
+.satz { display:inline-flex; flex-direction:column; align-items:center; margin:0 3mm 1mm 0; font-size:8pt; }
+ol, ul { margin:.5mm 0; padding-left:4.5mm; } li { margin-bottom:.6mm; }
+.punkte td, .punkte th { text-align:center; border:1px solid #d7e1dc; }
+.klein { font-size:8.2pt; color:#4a5550; }
+</style></head><body>
+<div id="inhalt"></div>
+<script src="mahjong-regeln.js"></script>
+<script src="zeichnen.js"></script>
+<script>
+var R=window.MahjongRegeln, S=window.stein;
+function st(x,k){return S(x,k||"")}
+function reihe(xs,k){return xs.map(function(x){return st(x,k)}).join("")}
+function inf(x){var i=R.info(x);return '<span class="zh">'+i.zh+'</span> <span class="py">'+i.py+'</span>'}
+var r=function(a,b){var o=[];for(var i=a;i<=b;i++)o.push(i);return o};
+var fanRows=Object.keys(R.FAN).map(function(id){var f=R.FAN[id];return '<tr><td><span class="zh">'+f[1]+'</span><br><span class="py">'+f[2]+'</span></td><td><b>'+f[3]+'</b><br><span class="klein">'+f[5]+'</span></td><td class="z">'+(f[0]==="L"?"Limit":f[0])+'</td></tr>'});
+var normal=fanRows.filter(function(_,i){return R.FAN[Object.keys(R.FAN)[i]][0]!=="L"});
+var limit=fanRows.filter(function(_,i){return R.FAN[Object.keys(R.FAN)[i]][0]==="L"});
+var h='';
+h+='<div class="seite">';
+h+='<h1>Mahjong-Spickzettel <small>Hongkong-Stil · mit Mandarin · fabian-bammes.de/mahjong.html</small></h1>';
+h+='<div class="box"><b>Ziel:</b> 14 Steine = <b>4 Sätze + 1 Paar</b>. Ausnahmen: <b>7 verschiedene Paare</b> (七对 qī duì) oder <b>13 Waisen</b> (十三幺). Nach Hongkong-Regeln braucht die Hand außerdem meist <b>mindestens 3 Fan</b> (番 fān).<br>'+
+ '<div style="margin-top:1.5mm">'+'<span class="satz"><span>'+reihe([1,2,3],"big")+'</span>Straße</span><span class="satz"><span>'+reihe([13,13,13],"big")+'</span>Drilling</span><span class="satz"><span>'+reihe([22,23,24],"big")+'</span>Straße</span><span class="satz"><span>'+reihe([31,31,31],"big")+'</span>Drilling</span><span class="satz"><span>'+reihe([28,28],"big")+'</span>Paar</span> = fertige Hand</div></div>';
+h+='<h2>Die Steine</h2>';
+h+='<div class="reihe"><span class="lab">Zeichen <span class="zh">万</span> <span class="py">wàn</span></span>'+reihe(r(0,8))+'</div>';
+h+='<div class="reihe"><span class="lab">Kreise <span class="zh">筒</span> <span class="py">tǒng</span></span>'+reihe(r(9,17))+'</div>';
+h+='<div class="reihe"><span class="lab">Bambus <span class="zh">条</span> <span class="py">tiáo</span></span>'+reihe(r(18,26))+'</div>';
+h+='<p class="klein">Zahlen auf Mandarin: 一 yī · 二 èr · 三 sān · 四 sì · 五 wǔ · 六 liù · 七 qī · 八 bā · 九 jiǔ. Ein Stein heißt Zahl + Farbe, z. B. 三筒 sān tǒng, 七条 qī tiáo, 九万 jiǔ wàn. Jeder Stein gibt es viermal.</p>';
+h+='<div class="zwei"><div><b>Winde</b> 风 fēng<table>'+r(27,30).map(function(x){return '<tr><td>'+st(x)+'</td><td>'+inf(x)+'</td><td>'+R.info(x).de+'</td></tr>'}).join("")+'</table></div>';
+h+='<div><b>Drachen</b> 箭牌 jiàn pái<table>'+r(31,33).map(function(x){return '<tr><td>'+st(x)+'</td><td>'+inf(x)+'</td><td>'+R.info(x).de+'</td></tr>'}).join("")+'</table>';
+h+='<p style="margin-top:1.5mm"><b>Blumen &amp; Jahreszeiten</b> 花 huā: '+reihe(r(34,41))+'<br><span class="klein">Werden nicht gespielt: sofort ablegen, Ersatz ziehen (补花 bǔ huā). Nummer = Sitz: Ost 1, Süd 2, West 3, Nord 4.</span></p></div></div>';
+h+='<h2>Sätze &amp; Ansagen</h2><table>'+
+ '<tr><td>'+reihe([3,4,5])+'</td><td><b>Straße / Chow</b> – drei aufeinanderfolgende einer Farbe</td><td><span class="zh">顺子</span> <span class="py">shùnzi</span></td><td>Ansage <span class="zh">吃</span> <span class="py">chī</span></td><td>nur vom <b>linken</b> Nachbarn</td></tr>'+
+ '<tr><td>'+reihe([20,20,20])+'</td><td><b>Drilling / Pung</b> – drei gleiche</td><td><span class="zh">刻子</span> <span class="py">kèzi</span></td><td>Ansage <span class="zh">碰</span> <span class="py">pèng</span></td><td>von jedem</td></tr>'+
+ '<tr><td>'+reihe([32,32,32,32])+'</td><td><b>Vierling / Kong</b> – vier gleiche, danach Ersatzstein ziehen</td><td><span class="zh">杠子</span> <span class="py">gàngzi</span></td><td>Ansage <span class="zh">杠</span> <span class="py">gàng</span></td><td>von jedem / verdeckt</td></tr>'+
+ '<tr><td>'+reihe([27,27])+'</td><td><b>Paar</b> – das „Auge“ der Hand</td><td><span class="zh">对子</span> <span class="py">duìzi</span></td><td colspan="2"></td></tr>'+
+ '<tr><td></td><td><b>Gewinnen / Mahjong</b></td><td colspan="3"><span class="zh">胡了</span> <span class="py">hú le</span> · selbst gezogen: <span class="zh">自摸</span> <span class="py">zìmō</span></td></tr></table>';
+h+='<div class="zwei"><div><h2>Ablauf</h2><ol>'+
+ '<li>Jeder bekommt 13 Steine, der Geber (东 Ost, <span class="zh">庄家</span> <span class="py">zhuāngjiā</span>) 14 und wirft zuerst ab.</li>'+
+ '<li>Reihum gegen den Uhrzeigersinn: <b>1 ziehen, 1 abwerfen</b>.</li>'+
+ '<li>Einen Abwurf darf man nehmen für Pung, Kong, Chow (nur linker Nachbar) oder zum Gewinnen. Danach liegt der Satz offen, man zieht nicht, sondern wirft ab.</li>'+
+ '<li>Vorrang: <b>Gewinn &gt; Pung/Kong &gt; Chow</b>.</li>'+
+ '<li>Mauer leer ohne Sieger: <span class="zh">流局</span> <span class="py">liú jú</span>, der Geber bleibt.</li></ol></div>';
+h+='<div><h2>Wichtige Wörter</h2><table class="klein">'+
+ [["听牌","tīng pái","Tenpai: nur noch 1 Stein fehlt"],["番","fān","Wertungspunkt einer Hand"],["牌","pái","Stein"],["麻将","májiàng","Mahjong"],["补花","bǔ huā","Blume ersetzen"],["暗杠","àn gàng","verdeckter Kong"],["加杠","jiā gàng","Pung zum Kong ergänzen"],["抢杠","qiǎng gàng","Kong rauben (damit gewinnen)"]].map(function(w){return '<tr><td><span class="zh">'+w[0]+'</span></td><td class="py">'+w[1]+'</td><td>'+w[2]+'</td></tr>'}).join("")+'</table></div></div>';
+h+='</div>';
+// Seite 2
+h+='<div><h1>Fan zählen <small>wie auf der Webseite · mehrere Posten werden addiert, höchstens 10</small></h1>';
+h+='<div class="zwei"><div><table><tr><th>Mandarin</th><th>Hand</th><th>Fan</th></tr>'+normal.slice(0,Math.ceil(normal.length/2)+1).join("")+'</table></div><div><table><tr><th>Mandarin</th><th>Hand</th><th>Fan</th></tr>'+normal.slice(Math.ceil(normal.length/2)+1).join("")+'</table>';
+h+='<h2>Limit-Hände (= 10 Fan)</h2><table class="klein">'+Object.keys(R.FAN).filter(function(id){return R.FAN[id][0]==="L"}).map(function(id){var f=R.FAN[id];return '<tr><td><span class="zh">'+f[1]+'</span> <span class="py">'+f[2]+'</span></td><td><b>'+f[3]+'</b></td></tr>'}).join("")+'</table></div></div>';
+h+='<div class="zwei"><div><h2>Von Fan zu Punkten</h2><table class="punkte"><tr><th>Fan</th>'+R.PUNKTE.map(function(p,i){return '<td>'+i+'</td>'}).join("")+'</tr><tr><th>Wert</th>'+R.PUNKTE.map(function(p){return '<td>'+p+'</td>'}).join("")+'</tr></table>'+
+ '<p class="klein">Abwurf: Werfer zahlt das Doppelte, die anderen beiden den Wert. Selbst gezogen: alle drei zahlen das Doppelte.</p></div>';
+h+='<div><h2>Tipps</h2><ul class="klein">'+
+ '<li>Einzelne Winde/Drachen früh weg – außer Drachen, eigener Wind, Rundenwind: als Drilling je 1 Fan.</li>'+
+ '<li>Offene Paare (4-5) sind besser als Rand- (1-2) oder Lückenpaare (4-6).</li>'+
+ '<li>Bei 3 Fan früh planen: <b>halbe Farbe</b> (3), <b>nur Drillinge</b> (3) oder <b>7 Paare</b> (4).</li>'+
+ '<li>Nicht alles nehmen: offene Sätze kosten „Verdeckte Hand“ (1 Fan) und verraten deinen Plan.</li>'+
+ '<li>Hat jemand 3 offene Sätze: Steine abwerfen, die er selbst schon weggeworfen hat.</li>'+
+ '<li>Spät im Spiel lieber sicher als schnell.</li></ul></div></div>';
+h+='</div>';
+document.getElementById("inhalt").innerHTML=h;
+</script></body></html>
