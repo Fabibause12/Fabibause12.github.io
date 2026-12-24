@@ -1,0 +1,56 @@
+<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><title>Mahjong-Steine</title>
+<style>
+@page { size: A4; margin: 10mm 11mm; }
+* { box-sizing: border-box; }
+body { font: 9.5pt/1.35 "Inter","Helvetica Neue",Arial,sans-serif; color:#1c2420; margin:0; }
+.zh { font-family:"Noto Sans CJK SC","Noto Sans SC",sans-serif; }
+.py { color:#5a6a63; font-style:italic; }
+h1 { font-size:18pt; margin:0 0 1mm; color:#0f6b5c; }
+h1 small { font-size:10pt; color:#5a6a63; font-weight:500; }
+h2 { font-size:12pt; color:#0f6b5c; margin:3mm 0 1.2mm; border-bottom:1.5px solid #cfe3dc; padding-bottom:.6mm; break-after:avoid; }
+.info { margin:0 0 2mm; color:#3d4a44; }
+.grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.6mm 3mm; }
+.grid.vier { grid-template-columns:repeat(4,1fr); }
+.karte { display:flex; gap:2.5mm; align-items:center; border:1px solid #dbe4df; border-radius:2mm; padding:1.1mm 2mm; break-inside:avoid; }
+.karte .txt { line-height:1.25; }
+.karte .name { font-weight:700; }
+.karte .zhg { font-size:12pt; }
+.karte .art { font-size:7.8pt; color:#5a6a63; }
+.tile { --tw: 35px; display:inline-block; flex:0 0 auto; width:var(--tw); aspect-ratio:60/88; border-radius:5px; background:linear-gradient(#fffef8,#f1ecd9); border:1px solid #c9c1a6; box-shadow:0 2px 0 #b8ae8d; }
+.tile svg { display:block; width:100%; height:100%; }
+.tile svg text { text-anchor:middle; font-weight:700; }
+.tile svg text.zh { font-family:"Noto Sans CJK SC","Noto Serif CJK SC",serif; }
+.tile svg text.ecke { text-anchor:start; font:700 12px Arial; fill:#6b6657; }
+.box { background:#eef5f2; border-radius:2.5mm; padding:2mm 3mm; margin:2mm 0; }
+.box ul { margin:.5mm 0; padding-left:4.5mm; } .box li { margin-bottom:.5mm; }
+.seite2 { break-before: page; }
+</style></head><body>
+<div id="i"></div>
+<script src="mahjong-regeln.js"></script>
+<script src="zeichnen.js"></script>
+<script>
+var R=window.MahjongRegeln, S=window.stein;
+function karte(x,art){var i=R.info(x);return '<div class="karte">'+S(x,"")+'<div class="txt"><div class="name">'+i.de+'</div><div><span class="zh zhg">'+i.zh+'</span> <span class="py">'+i.py+'</span></div>'+(art?'<div class="art">'+art+'</div>':'')+'</div></div>'}
+function art(x){ if(x>=34) return ""; var w=R.wert(x); return (w===1||w===9)?"Endstein (幺九 yāojiǔ)":"Mittelstein"; }
+function r(a,b){var o=[];for(var k=a;k<=b;k++)o.push(k);return o}
+var h='<h1>Alle Mahjong-Steine <small>Hongkong-Satz · 144 Steine · mit Mandarin</small></h1>';
+h+='<p class="info">Ein Satz hat 34 verschiedene Spielsteine, jeden davon <b>viermal</b> (136), dazu 8 Blumen und Jahreszeiten, die es nur einmal gibt. Die kleine Zahl oder der Buchstabe oben links ist nur eine Lesehilfe, auf echten Steinen fehlt sie oft. Ein Stein heißt auf Mandarin <b>牌 pái</b>.</p>';
+h+='<div class="box"><b>Die drei Farben</b> (je 1 bis 9, zusammen 108 Steine) – mit ihnen baust du Straßen (顺子 shùnzi) und Drillinge (刻子 kèzi):<ul>'+
+ '<li><b>Zeichen 万 wàn</b> (auch „Charaktere“): oben die chinesische Zahl, unten rot 萬 = zehntausend.</li>'+
+ '<li><b>Kreise 筒 tǒng</b> (auch „Punkte“, „Münzen“, 饼 bǐng): die Anzahl der Kreise ist die Zahl.</li>'+
+ '<li><b>Bambus 条 tiáo</b> (auch „Stäbe“, 索 suǒ): die Anzahl der Stäbe ist die Zahl. Die 1 Bambus zeigt oft einen Vogel, hier einen einzelnen Stab.</li></ul>'+
+ '<b>Endsteine</b> (1 und 9) und <b>Ehrensteine</b> (Winde, Drachen) zählen für Hände wie „Nur Einsen, Neunen und Ehren“; die 2 bis 8 heißen <b>Mittelsteine</b>.</div>';
+h+='<h2>Zeichen 万 wàn</h2><div class="grid">'+r(0,8).map(function(x){return karte(x,art(x))}).join("")+'</div>';
+h+='<h2>Kreise 筒 tǒng</h2><div class="grid">'+r(9,17).map(function(x){return karte(x,art(x))}).join("")+'</div>';
+h+='<h2>Bambus 条 tiáo</h2><div class="grid">'+r(18,26).map(function(x){return karte(x,art(x))}).join("")+'</div>';
+h+='<div class="seite2"><h2>Winde 风 fēng</h2><p class="info">Ehrensteine, nur als Drilling oder Paar nutzbar (keine Straßen). Ein Drilling deines <b>Sitzwindes</b> oder des <b>Rundenwindes</b> bringt je 1 Fan. Der Geber sitzt immer im Osten; gespielt wird Ost → Süd → West → Nord.</p><div class="grid vier">'+
+ r(27,30).map(function(x){return karte(x,["Sitz 1 · Geber","Sitz 2","Sitz 3","Sitz 4"][x-27])}).join("")+'</div>';
+h+='<h2>Drachen 箭牌 jiàn pái</h2><p class="info">Ehrensteine. Jeder Drachen-Drilling bringt 1 Fan, zwei Drillinge plus Drachen-Paar sind „Kleine drei Drachen“ (5 Fan), alle drei Drillinge „Große drei Drachen“ (8 Fan).</p><div class="grid">'+
+ karte(31,"中 = Mitte · rot")+karte(32,"發 = Reichtum · grün")+karte(33,"白 = weiß · leerer Rahmen")+'</div>';
+h+='<h2>Blumen 花 huā und Jahreszeiten 季 jì</h2><p class="info">Je nur einmal im Satz. Sie werden nicht gespielt: sofort offen ablegen und einen Ersatzstein ziehen (补花 bǔ huā). Passt die Nummer zu deinem Sitz (Ost 1, Süd 2, West 3, Nord 4), gibt es beim Gewinnen 1 Fan pro Stein; alle vier einer Gruppe geben 2 Fan; gar keine Blume gibt 1 Fan.</p><div class="grid vier">'+
+ r(34,41).map(function(x){return karte(x,"Nummer "+((x-34)%4+1)+" · "+["Ost","Süd","West","Nord"][(x-34)%4])}).join("")+'</div>';
+h+='<h2>Zahlen auf Mandarin</h2><div class="box" style="font-size:11pt">'+["一 yī","二 èr","三 sān","四 sì","五 wǔ","六 liù","七 qī","八 bā","九 jiǔ"].map(function(s,k){return '<b>'+(k+1)+'</b> <span class="zh">'+s.split(" ")[0]+'</span> <span class="py">'+s.split(" ")[1]+'</span>'}).join(" &nbsp;·&nbsp; ")+
+ '<br><span style="font-size:9pt">Steinname = Zahl + Farbe: 三筒 sān tǒng (3 Kreise), 七条 qī tiáo (7 Bambus), 九万 jiǔ wàn (9 Zeichen).</span></div>';
+h+='<p class="info" style="margin-top:3mm">Zum Anhören: fabian-bammes.de/mahjong.html → „Alle Steine mit Aussprache“, jeden Stein antippen.</p></div>';
+document.getElementById("i").innerHTML=h;
+</script></body></html>
