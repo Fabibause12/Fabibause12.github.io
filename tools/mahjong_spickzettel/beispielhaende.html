@@ -2,27 +2,28 @@
 <style>
 @page { size: A4 landscape; margin: 7mm 9mm; }
 * { box-sizing: border-box; }
-body { font: 8.6pt/1.3 "Inter","Helvetica Neue",Arial,sans-serif; color:#1c2420; margin:0; }
+body { font: 10pt/1.35 "Inter","Helvetica Neue",Arial,sans-serif; color:#1c2420; margin:0; }
 .zh { font-family:"Noto Sans CJK SC","Noto Sans SC",sans-serif; }
 .py { color:#5a6a63; font-style:italic; }
 h1 { font-size:16pt; margin:0 0 .5mm; color:#0f6b5c; }
 h1 small { font-size:9pt; color:#5a6a63; font-weight:500; }
 .intro { margin:0 0 2.5mm; color:#4a5550; }
-.grid { display:grid; grid-template-columns:1fr 1fr; gap:2mm 5mm; }
-.hand { border:1px solid #d3ddd6; border-radius:2.5mm; padding:1.6mm 2.4mm; break-inside:avoid; }
-.hand h2 { font-size:10.5pt; margin:0 0 1.2mm; display:flex; justify-content:space-between; gap:3mm; }
+.grid { display:grid; grid-template-columns:1fr 1fr; gap:4mm 6mm; }
+.seite2 { break-before: page; }
+.hand { border:1px solid #d3ddd6; border-radius:2.5mm; padding:3mm 3.5mm; min-height:80mm; break-inside:avoid; }
+.hand h2 { font-size:13pt; margin:0 0 1.2mm; display:flex; justify-content:space-between; gap:3mm; }
 .hand h2 .fan { color:#0f6b5c; white-space:nowrap; }
-.saetze { display:flex; flex-wrap:wrap; gap:1mm 2.6mm; margin-bottom:1.2mm; }
-.satz { display:flex; flex-direction:column; align-items:center; font-size:7pt; color:#5a6a63; }
+.saetze { display:flex; flex-wrap:wrap; gap:2mm 4mm; margin:1.5mm 0 2.5mm; }
+.satz { display:flex; flex-direction:column; align-items:center; font-size:8.5pt; color:#5a6a63; }
 .satz .meld { display:flex; gap:1px; padding:1px; border-radius:2px; }
 .satz.offen .meld { background:#efb94a; padding:2px; }
 .satz.offen { color:#8a5a00; font-weight:600; }
-.tile { --tw: 18px; display:inline-block; width:var(--tw); aspect-ratio:60/88; border-radius:3px; background:linear-gradient(#fffef8,#f1ecd9); border:1px solid #c9c1a6; box-shadow:0 1.5px 0 #b8ae8d; }
+.tile { --tw: 36px; display:inline-block; width:var(--tw); aspect-ratio:60/88; border-radius:5px; background:linear-gradient(#fffef8,#f1ecd9); border:1px solid #c9c1a6; box-shadow:0 1.5px 0 #b8ae8d; }
 .tile svg { display:block; width:100%; height:100%; }
 .tile svg text { text-anchor:middle; font-weight:700; }
 .tile svg text.zh { font-family:"Noto Sans CJK SC","Noto Serif CJK SC",serif; }
-.tile svg text.ecke { text-anchor:start; font:700 11px Arial; fill:#6b6657; }
-.tile.gewinn { outline:2px solid #e0a400; outline-offset:0; }
+.tile svg text.ecke { text-anchor:start; font:700 12px Arial; fill:#6b6657; }
+.tile.gewinn { outline:3px solid #e0a400; outline-offset:0; }
 table { border-collapse:collapse; width:100%; }
 td { padding:.35mm 1mm; border-bottom:1px solid #e8eeea; }
 td.z { text-align:right; font-weight:700; width:10mm; }
@@ -32,6 +33,7 @@ td.z { text-align:right; font-weight:700; width:10mm; }
 <h1>Beispielhände mit Fan <small>Hongkong-Stil · so zählt auch fabian-bammes.de/mahjong.html</small></h1>
 <p class="intro">Alle Beispiele: du sitzt im Osten, es ist die Ost-Runde, gewonnen mit dem Abwurf eines anderen (außer wo „selbst gezogen“ steht). Blumen-Boni sind weggelassen. <b>Hongkong-Minimum: meist 3 Fan.</b></p>
 <div class="grid" id="g"></div>
+<div class="grid seite2" id="g2"></div>
 <p class="legende">Gelb hinterlegt = offen (von anderen genommen). Gold umrandet = Gewinnstein. Straße 顺子 shùnzi · Drilling 刻子 kèzi · Vierling 杠子 gàngzi · Paar 对子 duìzi.</p>
 <script src="mahjong-regeln.js"></script>
 <script src="zeichnen.js"></script>
@@ -57,7 +59,7 @@ var B=[
  {titel:"Kleine drei Drachen", offen:[], hand:[31,31,31,32,32,32,33,33,1,2,3,5,6], gewinn:7,
   lern:"Zwei Drachen-Drillinge plus Drachen-Paar (5), dazu nur Zeichen + Ehren = halbe Farbe (3) und verdeckt (1)."}
 ];
-var html=B.map(function(b){
+var teile8=B.map(function(b){
   var sp={offen:b.offen,blumen:[35],sitz:0};
   var hand=b.selbst?b.hand:b.hand.concat([b.gewinn]);
   if(b.nur) hand=b.hand;
@@ -88,6 +90,7 @@ var html=B.map(function(b){
   return '<div class="hand"><h2><span>'+b.titel+'</span><span class="fan">'+fan+' Fan</span></h2><div class="saetze">'+teile.join("")+'</div><table>'+
     posten.map(function(q){return '<tr><td><span class="zh">'+q.zh+'</span> <span class="py">'+q.py+'</span></td><td>'+q.de+(q.anzahl>1?" ×"+q.anzahl:"")+'</td><td class="z">'+q.fan+'</td></tr>'}).join("")+
     '</table><p class="lern">'+b.lern+'</p></div>';
-}).join("");
-document.getElementById("g").innerHTML=html;
+});
+document.getElementById("g").innerHTML=teile8.slice(0,4).join("");
+document.getElementById("g2").innerHTML=teile8.slice(4).join("");
 </script></body></html>
