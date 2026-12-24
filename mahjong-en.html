@@ -89,11 +89,14 @@
               <option value="schnell" data-en="fast" data-de="schnell">fast</option>
             </select>
           </label>
+          <label><span data-en="Voice" data-de="Stimme">Voice</span>
+            <select id="mjStimmeWahl"></select>
+          </label>
           <label class="mj-haken"><input type="checkbox" id="mjSprechen"> <span data-en="Read out in Mandarin" data-de="Auf Mandarin vorlesen">Read out in Mandarin</span></label>
           <label class="mj-haken"><input type="checkbox" id="mjHilfe"> <span data-en="Lots of help while playing" data-de="Viel Hilfe beim Spielen">Lots of help while playing</span></label>
           <label class="mj-haken"><input type="checkbox" id="mjOffen"> <span data-en="Show the bots’ hands (learning mode)" data-de="Hände der Bots zeigen (Lernmodus)">Show the bots’ hands (learning mode)</span></label>
         </div>
-        <p class="hint" id="mjStimme" hidden data-en="Your device has no Chinese voice installed. On Android and iPhone you can add one in the system’s text-to-speech settings." data-de="Dein Gerät hat keine chinesische Stimme. Unter Android und iOS lässt sie sich in den Einstellungen für Sprachausgabe nachinstallieren.">Your device has no Chinese voice installed. On Android and iPhone you can add one in the system’s text-to-speech settings.</p>
+        <p class="hint" data-en="The recordings were made once with an AI voice (Kokoro) and sound the same on every device. If you prefer a voice from your device, pick it above." data-de="Die Aufnahmen wurden einmal mit einer KI-Stimme (Kokoro) erstellt und klingen auf jedem Gerät gleich. Wer lieber eine Stimme vom eigenen Gerät hört, kann sie oben auswählen.">The recordings were made once with an AI voice (Kokoro) and sound the same on every device. If you prefer a voice from your device, pick it above.</p>
         <div class="btn-row" style="justify-content:flex-start">
           <button class="btn btn-primary" type="button" id="mjStart" data-en="Start playing" data-de="Losspielen">Start playing</button>
         </div>
@@ -194,6 +197,7 @@
 
 <script src="./js/site.js"></script>
 <script src="./js/mahjong-regeln.js"></script>
+<script src="./js/mahjong-ton.js"></script>
 <script src="./js/mahjong.js"></script>
 </body>
 </html>
