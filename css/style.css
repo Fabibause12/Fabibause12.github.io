@@ -2038,3 +2038,236 @@ body.wuerfel {
 .impressum h2 { font-size: 1.15rem; margin: 2rem 0 .4rem; }
 .impressum h2:first-child { margin-top: 0; }
 .impressum p { margin: 0 0 .9rem; }
+
+/* ---------- Seitenfarben: Mahjong (jadegruen) ---------- */
+
+body.mahjong {
+  --accent:      #0f6b5c;
+  --accent-dark: #0a4f44;
+  --accent-soft: #dcefe9;
+  --bg:          #f4f6f2;
+  --bg-alt:      #e7eee9;
+  --surface:     #fcfdfb;
+  --surface-2:   #edf3ef;
+  --line:        #d3ddd6;
+  --felt:        #1d5c4a;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) body.mahjong {
+    --accent:      #4fc4a8;
+    --accent-dark: #8fe0cc;
+    --accent-soft: #143329;
+    --bg:          #0e1513;
+    --bg-alt:      #131c19;
+    --surface:     #16211d;
+    --surface-2:   #1d2b26;
+    --line:        #2a3c35;
+    --felt:        #123d31;
+  }
+}
+
+:root[data-theme="dark"] body.mahjong {
+  --accent:      #4fc4a8;
+  --accent-dark: #8fe0cc;
+  --accent-soft: #143329;
+  --bg:          #0e1513;
+  --bg-alt:      #131c19;
+  --surface:     #16211d;
+  --surface-2:   #1d2b26;
+  --line:        #2a3c35;
+  --felt:        #123d31;
+}
+
+/* ---------- Mahjong: Steine ---------- */
+
+.mahjong .zh { font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", "Source Han Sans SC", sans-serif; }
+.mahjong .py { color: var(--text-muted); font-style: italic; }
+
+.tile {
+  --tw: 34px;
+  display: inline-block;
+  width: var(--tw);
+  aspect-ratio: 60 / 88;
+  flex: 0 0 auto;
+  border-radius: calc(var(--tw) * .14);
+  background: linear-gradient(#fffef8, #f1ecd9);
+  border: 1px solid #c9c1a6;
+  box-shadow: 0 2px 0 #b8ae8d, 0 3px 4px rgba(0, 0, 0, .18);
+  vertical-align: bottom;
+  position: relative;
+  color: #1b1b1b;
+}
+.tile svg { display: block; width: 100%; height: 100%; }
+.tile svg text { text-anchor: middle; font-weight: 700; }
+.tile svg text.zh { font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", "Source Han Serif SC", serif; }
+.tile svg text.ecke { text-anchor: start; font: 700 11px var(--sans); fill: #6b6657; }
+.tile.back {
+  background: linear-gradient(135deg, #2d8a6a, #17604a);
+  border-color: #124c3b;
+  box-shadow: 0 2px 0 #0c3a2c, 0 3px 4px rgba(0, 0, 0, .2);
+}
+.tile.sm { --tw: 22px; }
+.tile.xs { --tw: 16px; box-shadow: 0 1px 0 #b8ae8d; vertical-align: middle; }
+.tile.big { --tw: clamp(20px, calc((100vw - 6rem) / 14.6), 48px); }
+.tile.blume { background: linear-gradient(#fff8f6, #f3e4de); }
+.tile.neu { outline: 2px solid #f2b705; outline-offset: 1px; }
+.tile.klick { cursor: pointer; transition: transform .12s ease; }
+.tile.klick:hover { transform: translateY(-3px); }
+.tile.gewaehlt { transform: translateY(-9px); outline: 2px solid var(--accent); outline-offset: 1px; }
+.tile.klick.gewaehlt:hover { transform: translateY(-9px); }
+.tile.tipp::after {
+  content: "★";
+  position: absolute; top: -1.1em; left: 50%; transform: translateX(-50%);
+  color: #f2b705; font-size: .9rem;
+}
+
+/* ---------- Mahjong: Tisch ---------- */
+
+.mj-optionen { margin-bottom: 1.2rem; }
+.mj-felder { display: flex; flex-wrap: wrap; gap: .7rem 1.4rem; align-items: end; }
+.mj-felder label { display: flex; flex-direction: column; gap: .25rem; font-size: .92rem; }
+.mj-felder label.mj-haken { flex-direction: row; align-items: center; gap: .45rem; }
+.mj-felder select {
+  font: inherit; padding: .35rem .5rem; border-radius: var(--radius-sm);
+  border: 1px solid var(--line); background: var(--surface); color: var(--text);
+}
+
+#mjTisch {
+  background: var(--felt);
+  border-radius: var(--radius);
+  padding: .7rem;
+  margin-bottom: 1.6rem;
+  color: var(--text);
+}
+#mjTisch:has(#mjSpiel[hidden]) { display: none; }
+
+.mj-info {
+  display: flex; flex-wrap: wrap; gap: .3rem 1rem;
+  margin: 0 0 .6rem; color: #e3f1ea; font-size: .85rem;
+}
+.mj-gegner { display: grid; gap: .6rem; margin-bottom: .6rem; }
+@media (min-width: 900px) { .mj-gegner { grid-template-columns: repeat(3, 1fr); } }
+
+.mj-sitz {
+  background: var(--surface);
+  border-radius: var(--radius-sm);
+  padding: .55rem .6rem;
+  border: 2px solid transparent;
+}
+.mj-sitz.dran { border-color: #f2b705; }
+.mj-kopf { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem .55rem; margin-bottom: .4rem; font-size: .92rem; }
+.mj-wind {
+  display: inline-grid; place-items: center;
+  width: 1.7rem; height: 1.7rem; border-radius: 50%;
+  background: var(--surface-2); border: 1px solid var(--line);
+  font-weight: 700;
+}
+.mj-wind.geber { background: #c22a22; color: #fff; border-color: #c22a22; }
+.mj-punkte { margin-left: auto; font-variant-numeric: tabular-nums; font-weight: 700; }
+.mj-ruf {
+  font: inherit; cursor: pointer;
+  background: #f2b705; color: #1b1b1b; border: 0;
+  padding: .1rem .55rem; border-radius: 99px;
+}
+.mj-ruf.frisch { animation: mjRuf .35s ease-out; }
+.mj-ruf .py { color: #3b3418; }
+@keyframes mjRuf { from { transform: scale(.6); opacity: 0; } to { transform: none; opacity: 1; } }
+
+.mj-reihe, .mj-hand, .mj-abwurf { display: flex; flex-wrap: wrap; gap: 2px; align-items: flex-end; }
+.mj-reihe { margin-bottom: .35rem; }
+.mj-abwurf { min-height: 34px; padding: .3rem; background: var(--surface-2); border-radius: 6px; }
+.mj-leer { margin: 0; font-size: .8rem; color: var(--text-muted); }
+.mj-luecke { width: .6rem; }
+.meld { display: inline-flex; gap: 1px; margin-right: .35rem; }
+.mj-sitz.ich .mj-abwurf { margin-bottom: .5rem; }
+.mj-hand { gap: 2px; padding: .9rem 0 .4rem; flex-wrap: nowrap; overflow-x: auto; }
+.mj-knoepfe { justify-content: flex-start; margin-top: .4rem; }
+.mj-knoepfe .btn[disabled] { opacity: .45; cursor: default; transform: none; }
+.mj-analyse { margin-top: .5rem; font-size: .93rem; }
+.mj-analyse p { margin: .35rem 0; }
+.mj-gut { color: var(--accent-dark); }
+.mj-warn { color: #b5411b; }
+.mj-warte { display: inline-flex; align-items: center; gap: .3rem; padding: .15rem .45rem; border-radius: 99px; background: var(--accent-soft); margin: .1rem 0; }
+.mj-warte.schwach { background: var(--surface-2); color: var(--text-muted); }
+.mj-warten { margin: .5rem 0 0; }
+
+.mj-frage { margin-top: .6rem; padding: .6rem; border-radius: var(--radius-sm); background: var(--accent-soft); }
+.mj-frage p { margin: 0 0 .5rem; }
+.mj-frage .btn-row { justify-content: flex-start; }
+.mj-frage .btn .tile { margin-left: 1px; }
+.mj-tipps { margin: .6rem 0 0; padding-left: 1.1rem; font-size: .9rem; }
+
+.mj-chip {
+  font: inherit; font-size: .88em; cursor: pointer;
+  display: inline-flex; align-items: center; gap: .3rem;
+  padding: .05rem .45rem; border-radius: 99px;
+  border: 1px solid var(--line); background: var(--surface); color: var(--text);
+}
+.mj-chip:hover { border-color: var(--accent); }
+.mj-chip.gross { font-size: .95rem; padding: .3rem .7rem; margin: 0 .3rem .4rem 0; text-align: left; }
+.mj-chip.gross .zh { font-size: 1.15rem; }
+
+.mj-log-box { background: var(--surface); margin-top: .6rem; }
+.mj-log { list-style: none; padding: 0; margin: .6rem 0 0; font-size: .88rem; }
+.mj-log li { padding: .2rem 0; border-bottom: 1px solid var(--line); }
+
+.mj-ende { margin-bottom: .6rem; }
+.mj-ende h3 { margin-top: 0; }
+.mj-saetze { display: flex; flex-wrap: wrap; gap: .5rem .8rem; margin: .6rem 0; }
+.mj-satz { margin: 0; text-align: center; }
+.mj-satz figcaption { font-size: .78rem; color: var(--text-muted); margin-top: .2rem; }
+.mj-fan, .mj-stand { width: 100%; border-collapse: collapse; margin: .6rem 0; font-size: .92rem; }
+.mj-fan td, .mj-stand td { padding: .4rem .35rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+.mj-fan td:first-child { white-space: nowrap; }
+.mj-fan .zahl, .mj-stand .zahl { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.mj-fan tr.mj-summe td { font-weight: 700; border-bottom: 0; }
+.mj-stand .plus { color: var(--accent-dark); }
+.mj-stand .minus { color: #b5411b; }
+.mj-punkte-tab { border-collapse: collapse; font-size: .88rem; }
+.mj-punkte-tab th, .mj-punkte-tab td { border: 1px solid var(--line); padding: .25rem .5rem; text-align: center; }
+
+.mj-lernen .rules { margin-bottom: .8rem; }
+.mj-lernen ol { margin: .8rem 0 0; padding-left: 1.2rem; }
+.mj-lernen ol li { margin-bottom: .5rem; }
+.mj-lernen h4 { margin: 1rem 0 .4rem; }
+.mj-katalog { display: flex; flex-wrap: wrap; gap: .5rem; }
+.mj-karte {
+  font: inherit; cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; gap: .15rem;
+  width: 6.4rem; padding: .5rem .3rem;
+  border: 1px solid var(--line); border-radius: var(--radius-sm);
+  background: var(--surface); color: var(--text);
+  font-size: .8rem; text-align: center;
+}
+.mj-karte:hover { border-color: var(--accent); }
+.mj-karte .tile { --tw: 36px; margin-bottom: .2rem; }
+.mj-karte .zh { font-size: 1.05rem; }
+.mj-begriffe { display: flex; flex-wrap: wrap; margin-top: .6rem; }
+
+@media (max-width: 560px) {
+  #mjTisch { padding: .45rem; margin-left: -.6rem; margin-right: -.6rem; }
+  .mj-sitz { padding: .45rem; }
+  .tile.sm { --tw: 19px; }
+  .mj-gegner .mj-reihe .tile.sm { --tw: 15px; }
+}
+
+.mj-schalter {
+  font: inherit; font-size: .85rem; cursor: pointer;
+  display: inline-flex; align-items: center; gap: .45rem;
+  margin-left: auto; padding: .15rem .65rem .15rem .25rem;
+  border-radius: 99px; border: 1px solid rgba(255, 255, 255, .35);
+  background: rgba(0, 0, 0, .18); color: #e3f1ea;
+}
+.mj-schalter .knopf {
+  position: relative; width: 2rem; height: 1.1rem; border-radius: 99px;
+  background: rgba(255, 255, 255, .3); transition: background .15s;
+}
+.mj-schalter .knopf::after {
+  content: ""; position: absolute; top: .15rem; left: .15rem;
+  width: .8rem; height: .8rem; border-radius: 50%; background: #fff;
+  transition: transform .15s;
+}
+.mj-schalter[aria-checked="true"] .knopf { background: #f2b705; }
+.mj-schalter[aria-checked="true"] .knopf::after { transform: translateX(.9rem); }
+.mj-info { align-items: center; }

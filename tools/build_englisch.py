@@ -29,10 +29,10 @@ ROOT = Path(__file__).resolve().parent.parent
 BASIS = "https://fabian-bammes.de/"
 
 SEITEN = ["index.html", "werdegang.html", "privat.html", "pflanzen.html", "bienen.html",
-          "wuerfel.html", "freunde.html", "impressum.html"]
+          "wuerfel.html", "freunde.html", "mahjong.html", "impressum.html"]
 # Bewusst nicht in der Sitemap (tragen ausserdem <meta name="robots" content="noindex">):
-# die Freunde-Seite ist nirgends verlinkt, die Wuerfel nur ueber "Privat".
-NICHT_IN_SITEMAP = {"wuerfel.html", "freunde.html"}
+# die Freunde- und die Mahjong-Seite sind nirgends verlinkt, die Wuerfel nur ueber "Privat".
+NICHT_IN_SITEMAP = {"wuerfel.html", "freunde.html", "mahjong.html"}
 ATTRIBUTE = ["aria-label", "alt", "title", "placeholder", "label", "content"]
 LEER = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link",
         "meta", "source", "track", "wbr"}
