@@ -31,7 +31,7 @@ BASIS = "https://fabian-bammes.de/"
 SEITEN = ["index.html", "werdegang.html", "privat.html", "pflanzen.html", "bienen.html",
           "wuerfel.html", "freunde.html", "mahjong.html", "impressum.html"]
 # Bewusst nicht in der Sitemap (tragen ausserdem <meta name="robots" content="noindex">):
-# die Freunde- und die Mahjong-Seite sind nirgends verlinkt, die Wuerfel nur ueber "Privat".
+# die Freunde-Seite ist nirgends verlinkt, Wuerfel und Mahjong nur ueber "Privat".
 NICHT_IN_SITEMAP = {"wuerfel.html", "freunde.html", "mahjong.html"}
 ATTRIBUTE = ["aria-label", "alt", "title", "placeholder", "label", "content"]
 LEER = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link",
