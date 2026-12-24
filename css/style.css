@@ -2109,7 +2109,12 @@ body.mahjong {
 }
 .tile.sm { --tw: 22px; }
 .tile.xs { --tw: 16px; box-shadow: 0 1px 0 #b8ae8d; vertical-align: middle; }
-.tile.big { --tw: clamp(20px, calc((100vw - 6rem) / 14.6), 48px); }
+.tile.big { --tw: clamp(30px, calc((min(100vw, 1140px) - 7rem) / 14.6), 70px); }
+@media (max-width: 1000px) {
+  /* Handy und Tablet: Hand in zwei Reihen, dafuer deutlich groessere Steine */
+  .mj-hand { flex-wrap: wrap; row-gap: .9rem; }
+  .tile.big { --tw: min(calc((100vw - 5.5rem) / 7.6), 72px); }
+}
 .tile.blume { background: linear-gradient(#fff8f6, #f3e4de); }
 .tile.neu { outline: 2px solid #f2b705; outline-offset: 1px; }
 .tile.klick { cursor: pointer; transition: transform .12s ease; }
@@ -2271,3 +2276,6 @@ body.mahjong {
 .mj-schalter[aria-checked="true"] .knopf { background: #f2b705; }
 .mj-schalter[aria-checked="true"] .knopf::after { transform: translateX(.9rem); }
 .mj-info { align-items: center; }
+@media (max-width: 1000px) {
+  .mj-hand { flex-wrap: wrap; overflow-x: visible; }
+}

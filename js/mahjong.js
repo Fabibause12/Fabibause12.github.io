@@ -19,7 +19,7 @@
 
   /* ---------- Einstellungen ---------- */
 
-  var opt = { minFan: 3, sprechen: true, offen: false, tempo: "normal", hilfe: "viel", stimme: "" };
+  var opt = { minFan: 3, sprechen: true, offen: false, tempo: "normal", hilfe: "viel", stimme: "aufnahme" };
   try {
     var gemerkt = JSON.parse(localStorage.getItem("mahjong") || "null");
     if (gemerkt) Object.keys(opt).forEach(function (k) { if (k in gemerkt) opt[k] = gemerkt[k]; });
@@ -29,14 +29,52 @@
   var TEMPO = { langsam: 1500, normal: 850, schnell: 350, test: 1 };
   function pause() {
     var ms = TEMPO[opt.tempo] || 850;
-    if (opt.sprechen && sprachOk && ms < 900) ms = 900;
+    if (opt.sprechen && ms < 900) ms = 900;
     return schlaf(ms);
   }
 
   /* ---------- Aussprache ---------- */
 
   var sprachOk = "speechSynthesis" in window;
-  var stimme = null, stimmen = [];
+  var stimme = null, stimmen = [], geraetStimme = false;
+
+  /* ---------- Aufnahmen (klingen auf jedem Geraet gleich) ---------- */
+
+  var TON = window.MahjongTon || [];
+  var AC = window.AudioContext || window.webkitAudioContext;
+  var audio = null, puffer = {}, quelle = null;
+  // iOS: auch bei Stummschalter abspielen
+  try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch (e) { /* egal */ }
+  function audioStart() {
+    if (!AC) return;
+    if (!audio) audio = new AC();
+    if (audio.state === "suspended") audio.resume();
+  }
+  document.addEventListener("touchend", audioStart, { passive: true });
+  document.addEventListener("click", audioStart);
+  function datei(i) { return "./assets/mahjong/ton/" + ("00" + i).slice(-3) + ".mp3"; }
+  function lade(i) {
+    if (!puffer[i]) {
+      puffer[i] = fetch(datei(i)).then(function (r) { return r.arrayBuffer(); }).then(function (b) {
+        return new Promise(function (ok, nein) { audio.decodeAudioData(b, ok, nein); });
+      });
+      puffer[i].catch(function () { delete puffer[i]; });
+    }
+    return puffer[i];
+  }
+  function vorladen() { if (audio) for (var i = 0; i < 42 && i < TON.length; i++) lade(i); }
+  function spieleTon(zh) {
+    var i = TON.indexOf(zh);
+    if (i < 0 || !AC) return false;
+    audioStart();
+    lade(i).then(function (buf) {
+      if (quelle) { try { quelle.stop(); } catch (e) { /* schon fertig */ } }
+      var q = audio.createBufferSource();
+      q.buffer = buf; q.connect(audio.destination); q.start(0);
+      quelle = q;
+    }).catch(function () { /* keine Aufnahme, dann eben still */ });
+    return true;
+  }
 
   /* Natuerlich klingende Stimmen nach oben: Premium/Erweitert (iPhone, Mac),
      Natural/Online (Edge), Google (Chrome). Kantonesisch (zh-HK) nicht. */
@@ -55,29 +93,26 @@
   }
 
   function stimmeSuchen() {
-    if (!sprachOk) return;
-    var vs = speechSynthesis.getVoices();
+    var vs = sprachOk ? speechSynthesis.getVoices() : [];
     stimmen = vs.filter(function (v) { return /^(zh|cmn)/i.test(v.lang) && !/HK|yue/i.test(v.lang); })
       .sort(function (a, b) { return stimmWert(b) - stimmWert(a); });
     var gewaehlt = stimmen.filter(function (v) { return v.voiceURI === opt.stimme; })[0];
+    geraetStimme = !!gewaehlt;
     stimme = gewaehlt || stimmen[0] || null;
-    var hinweis = el("mjStimme");
-    if (hinweis) hinweis.hidden = !!stimme || !vs.length;
     var wahl = el("mjStimmeWahl");
     if (wahl) {
-      wahl.innerHTML = stimmen.map(function (v) {
+      wahl.innerHTML = '<option value="aufnahme"' + (geraetStimme ? "" : " selected") + ">" +
+        t("Aufnahme (KI-Stimme, empfohlen)", "Recording (AI voice, recommended)") + "</option>" + stimmen.map(function (v) {
         return '<option value="' + esc(v.voiceURI) + '"' + (v === stimme ? " selected" : "") + ">" +
-          esc(v.name.replace(/\s*\(.*?(Chinese|Chinesisch|China|中文).*?\)/i, "")) + " (" + esc(v.lang) + ")</option>";
+          t("Gerät: ", "Device: ") + esc(v.name.replace(/\s*\(.*?(Chinese|Chinesisch|China|中文).*?\)/i, "")) + " (" + esc(v.lang) + ")</option>";
       }).join("");
-      wahl.closest("label").hidden = stimmen.length < 2;
     }
   }
-  if (sprachOk) {
-    stimmeSuchen();
-    speechSynthesis.onvoiceschanged = stimmeSuchen;
-  }
+  if (sprachOk) speechSynthesis.onvoiceschanged = stimmeSuchen;
   function sprich(zh, immer) {
-    if (!sprachOk || (!opt.sprechen && !immer) || !zh) return;
+    if ((!opt.sprechen && !immer) || !zh) return;
+    if (!geraetStimme && spieleTon(zh)) return;
+    if (!sprachOk) return;
     if (speechSynthesis.speaking && !immer && speechSynthesis.pending) speechSynthesis.cancel();
     var u = new SpeechSynthesisUtterance(zh);
     u.lang = "zh-CN";
@@ -1015,13 +1050,14 @@
   function einstellungen() {
     var mf = el("mjMinFan"), sp = el("mjSprechen"), of = el("mjOffen"), te = el("mjTempo"), hi = el("mjHilfe");
     hi.checked = opt.hilfe === "viel";
+    stimmeSuchen();
     var sw = el("mjStimmeWahl");
     sw.addEventListener("change", function () {
       opt.stimme = sw.value; merken(); stimmeSuchen(); sprich("三万，碰", true);
     });
     hi.addEventListener("change", function () { opt.hilfe = hi.checked ? "viel" : "wenig"; merken(); zeichne(); });
     mf.value = String(opt.minFan); sp.checked = opt.sprechen; of.checked = opt.offen; te.value = opt.tempo;
-    if (!sprachOk) { sp.checked = false; sp.disabled = true; }
+    if (!sprachOk && !AC) { sp.checked = false; sp.disabled = true; }
     mf.addEventListener("change", function () { opt.minFan = +mf.value; merken(); zeichne(); });
     sp.addEventListener("change", function () { opt.sprechen = sp.checked; merken(); if (sp.checked) sprich("你好", true); });
     of.addEventListener("change", function () { opt.offen = of.checked; merken(); zeichne(); });
@@ -1085,7 +1121,8 @@
   });
 
   el("mjStart").addEventListener("click", function () {
-    if (sprachOk && opt.sprechen) sprich("开始", true);   // iOS braucht den ersten Ton nach einem Tipp
+    audioStart(); vorladen();
+    if (opt.sprechen) sprich("开始", true);   // iOS braucht den ersten Ton nach einem Tipp
     el("mjStart").textContent = t("Neue Partie", "New game");
     el("mjStart").setAttribute("data-en", "New game");
     neuePartie();
